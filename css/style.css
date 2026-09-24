@@ -1075,6 +1075,48 @@ body.gr-dark .nav__burger span { background: var(--cream); }
   box-shadow: none;
 }
 
+/* ── Текстовая версия кухни под картинками ──
+   Для поисковика и для тех, кто не хочет разглядывать сканы: то же
+   содержимое строками, с обычными ссылками на страницы блюд. Свёрнута
+   по умолчанию (нативный <details>) — с картинками меню не спорит. */
+.menu-textlist {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.2rem clamp(1rem, 4vw, 2rem) 2rem;
+  font-size: initial;
+  line-height: initial;
+}
+.menu-textlist summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--red-deep);
+  padding: 0.4rem 0;
+}
+.menu-textlist__body {
+  margin-top: 1rem;
+}
+.menu-textlist__body h2 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--red-dark);
+  margin: 1.4rem 0 0.4rem;
+}
+.menu-textlist__body h2:first-child { margin-top: 0; }
+.menu-textlist__body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+.menu-textlist__body li { font-size: 0.9rem; }
+.menu-textlist__body a {
+  color: var(--red-deep);
+  text-decoration-color: rgba(122, 9, 24, 0.35);
+}
+
 /* ── Строка-подсказка над меню ──
    Одна на всю страницу: у блюд подписей нет, меню остаётся чистым. */
 .menu-hint {

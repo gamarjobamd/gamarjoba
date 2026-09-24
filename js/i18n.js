@@ -375,13 +375,10 @@ const UI = {
     "Tap a dish to add it to your cart"
   ),
 
-  /* ── Меню: подпись к странице бумажного меню ──
-     {n} и {total} подставляются номером страницы при применении. */
-  menuPageAlt: L(
-    "Меню Gamarjoba — страница {n} из {total}",
-    "Meniu Gamarjoba — pagina {n} din {total}",
-    "Gamarjoba menu — page {n} of {total}"
-  ),
+  /* ── Меню: заголовок текстового списка кухни под картинками ──
+     Сам список — статический RU-текст из tools/build-menu-pages.mjs,
+     на другие языки не переключается (см. комментарий в генераторе). */
+  menuTextlistSummary: L("Текстовая версия меню", "Versiune text a meniului", "Text version of the menu"),
 
   cartTitle: L("Корзина", "Coș", "Cart"),
   cartEmpty: L(
