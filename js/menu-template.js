@@ -1,7 +1,8 @@
-/* Gamarjoba — карточная разметка барной карты.
-   Ни DOM, ни браузерных API, ни глобалей: всё приходит параметрами.
+/* Gamarjoba — карточная разметка барной карты: компактный построчный
+   список без фото (название слева, объём и цена справа, точечный
+   разделитель).
 
-   Кухня на /menu — страницы бумажного меню картинками, вёрстки там нет.
+   Кухня и винная карта на /menu — страницы картинками, вёрстки тут нет.
    Здесь остались карточки бара: name/ru через L(), variants — [{v, p}].
 
    createMenuTemplate({ lang, langs, ui, allergens }) ->
@@ -117,15 +118,17 @@ function createMenuTemplate({ lang, langs, ui, allergens }) {
           .join("")}</ul>`
       : "";
 
+    /* строка цены: объём (если есть) и цена — рядом, в конце строки.
+       Обёрнуты одним span, чтобы на узком экране переносились вместе,
+       не разбивая объём, цену и кнопку по разным строкам. */
     const price =
       item.p != null
-        ? `<span class="menu-item__price">${item.p}<small> mdl</small>${star}</span>
-         <button class="add-btn" data-id="${esc(itemId)}" data-name="${esc(name)}" data-detail="${esc(item.w || "")}" data-price="${item.p}" aria-label="+">+</button>`
+        ? `<span class="menu-item__price-wrap">
+         <span class="menu-item__meta">${item.w || ""}</span>
+         <span class="menu-item__price">${item.p}<small> mdl</small>${star}</span>
+         <button class="add-btn" data-id="${esc(itemId)}" data-name="${esc(name)}" data-detail="${esc(item.w || "")}" data-price="${item.p}" aria-label="+">+</button>
+       </span>`
         : "";
-
-    const media = item.img
-      ? `<div class="menu-item__media"><img class="menu-item__thumb" src="${item.img}" alt="${esc(name)}" loading="lazy" /></div>`
-      : `<div class="menu-item__media menu-item__media--empty" aria-hidden="true"><span class="menu-item__ph"></span></div>`;
 
     const badge = item.badge
       ? `<span class="menu-item__badge">${T(item.badge)}</span>`
@@ -133,38 +136,25 @@ function createMenuTemplate({ lang, langs, ui, allergens }) {
 
     /* кликается только карточка со своей страницей */
     const linkAttr = slug ? ` data-href="${dishHref}"` : "";
-    /* медиа-колонка есть всегда: фото либо плейсхолдер того же размера,
-       иначе карточка выпала бы из чередования «фото слева / справа» */
-    const cls = [
-      "menu-item",
-      "reveal" + extraClass,
-      slug ? "menu-item--link" : "",
-      "menu-item--has-img",
-      item.img ? "" : "menu-item--no-photo",
-    ]
+    const cls = ["menu-item", "reveal" + extraClass, slug ? "menu-item--link" : ""]
       .filter(Boolean)
       .join(" ");
 
+    /* без цены (только у вариантов) — дотов в пустоту не рисуем */
+    const row = price
+      ? `<span class="menu-item__name">${slug ? `<a href="${dishHref}">${name}</a>` : name}</span><i class="menu-item__dots"></i>${price}`
+      : `<span class="menu-item__name">${slug ? `<a href="${dishHref}">${name}</a>` : name}</span>`;
+
     return `
     <div${linkAttr} data-a="${allergKeys.join(" ")}" data-search="${esc(name.toLowerCase())}" class="${cls}">
-      ${media}
-      <div class="menu-item__body">
-        <div class="menu-item__head">
-          <span class="menu-item__name">${slug ? `<a href="${dishHref}">${name}</a>` : name}</span>
-          <i class="menu-item__orn" aria-hidden="true"></i>
-        </div>
-        ${badge}
-        ${allergRow}
-        ${desc || alt ? `<p class="menu-item__ru">${desc}${alt}</p>` : ""}
-        ${note}
-        ${children}
-        ${preMeta}
-        ${variants}
-        ${(item.w && !preMeta) || price ? `<div class="menu-item__foot">
-          <span class="menu-item__meta">${preMeta ? "" : item.w || ""}</span>
-          ${price}
-        </div>` : ""}
-      </div>
+      <div class="menu-item__row">${row}</div>
+      ${badge}
+      ${allergRow}
+      ${desc || alt ? `<p class="menu-item__ru">${desc}${alt}</p>` : ""}
+      ${note}
+      ${children}
+      ${preMeta}
+      ${variants}
     </div>`;
   }
 

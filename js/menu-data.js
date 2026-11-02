@@ -1473,3 +1473,88 @@ const BAR = [
     ],
   },
 ];
+
+/* ── Винная карта ──
+   Страницы винной карты — картинки, как у кухни (assets/wine-pages/,
+   js/wine-hotspots.js). Здесь — только данные для корзины под областями:
+   название/объём/цена символ в символ из источника (PDF, A4), группировка
+   по коллекциям как в нём. Текстом или карточками это нигде не рисуется.
+
+   Непоследовательности ниже — из самого источника, не опечатки при переносе:
+   «Château Vartely» (с циркумфлексом) у топовой позиции коллекции Саперави,
+   но «Chateau Vartely» (без) у позиции Individo; «Feteasca»/«Fetească» и
+   «Rara»/«Rară» пишутся по-разному в разных коллекциях того же файла. */
+const WINE = [
+  {
+    id: "wine-saperavi",
+    items: [
+      { name: 'Château Vartely "Taraboste Tribut" Saperavi', w: "0,75 l", p: 1450 },
+      { name: "Gitana Winery Saperavi", w: "0,75 l", p: 980 },
+      { name: "Château Cristi Family Reserve Saperavi", w: "0,75 l", p: 930 },
+      { name: 'Crama Mircești "Bardul din Mircești" Saperavi', w: "0,75 l", p: 890 },
+      { name: "Et Cetera Winery Saperavi", w: "0,75 l", p: 820 },
+      { name: "Domeniile Pripa Saperavi", w: "0,75 l", p: 720 },
+      { name: "Novak Black Saperavi", w: "0,75 l", p: 690 },
+      { name: "Gogu Winery Instinct Saperavi", w: "0,75 l", p: 680 },
+      { name: "Purcari Saperavi Parcela", w: "0,75 l", p: 680 },
+      { name: "Divus Winery Saperavi", w: "0,75 l", p: 540 },
+      { name: "Aurelius Saperavi", w: "0,75 l", p: 520 },
+      { name: "Aurelius Saperavi & Feteasca Neagră & Rara Neagră", w: "0,75 l", p: 520 },
+      { name: "Domaine la Prut Saperavi", w: "0,75 l", p: 490 },
+      { name: "Chateau Vartely Individo Saperavi", w: "0,75 l", p: 480 },
+      { name: "Castel Mimi Saperavi", w: "0,75 l", p: 480 },
+      { name: "Vinum Estate Saperavi", w: "0,75 l", p: 390 },
+      { name: "Vinum Estate Saperavi 0% Wood", w: "0,75 l", p: 390 },
+      { name: "Impresario BARIQUELLO Saperavi", w: "0,75 l", p: 360 },
+      { name: "Impresario Saperavi", w: "0,75 l", p: 320 },
+      { name: "Vin Simbol Saperavi", w: "0,75 l", p: 260 },
+    ],
+  },
+  {
+    id: "wine-aproape",
+    items: [
+      { name: "Aproape Blanc de Blancs (Alb Brut)", w: "0,75 l", p: 420 },
+      { name: "Aproape Pinot Blanc (Alb Brut)", w: "0,75 l", p: 390 },
+      { name: 'Aproape Extra Dry "Sophie" (Alb Extra Dry)', w: "0,75 l", p: 370 },
+      { name: 'Aproape "Anette" (Alb Dulce)', w: "0,75 l", p: 350 },
+      { name: "Aproape Viognier (Sec)", w: "0,75 l", p: 390 },
+      { name: "Aproape Sauvignon Blanc - Muscat Ottonel (Demisec)", w: "0,75 l", p: 370 },
+      { name: "Aproape Sauvignon Blanc (Sec)", w: "0,75 l", p: 370 },
+      { name: "Aproape Riesling (Sec)", w: "0,75 l", p: 370 },
+      { name: "Aproape Cabernet Sauvignon - Merlot (Sec)", w: "0,75 l", p: 370 },
+    ],
+  },
+  {
+    id: "wine-aurelius",
+    items: [
+      { name: "Aurelius Feteasca Regală (Alb Brut)", w: "0,75 l", p: 510 },
+      { name: "Aurelius Muscat Dulce (Alb Dulce Aromat)", w: "0,75 l", p: 510 },
+      { name: "Aurelius Sauvignon Blanc & Feteasca Regală IGP Codru 2025 (Sec)", w: "0,75 l", p: 330 },
+      { name: "Aurelius Viorica 2025 (Sec)", w: "0,75 l", p: 330 },
+      { name: "Aurelius Merlot 2023 (Sec)", w: "0,75 l", p: 390 },
+    ],
+  },
+  {
+    id: "wine-mimi",
+    items: [
+      { name: "Vin Simbol Feteasca Albă (Sec)", w: "0,75 l", p: 260 },
+      { name: "Castel Mimi Sânzienele (Sec)", w: "0,75 l", p: 370 },
+      { name: "Castel Mimi Viorica de Bulboaca (Demisec)", w: "0,75 l", p: 480 },
+      { name: "Vin Simbol Pinot Noir & Saperavi & Rara Neagră (Sec)", w: "0,75 l", p: 260 },
+      { name: "Castel Mimi Feteasca Neagră (Sec)", w: "0,75 l", p: 370 },
+      { name: "Castel Mimi Orange de Bulboaca (Sec)", w: "0,75 l", p: 480 },
+    ],
+  },
+  {
+    id: "wine-vartely",
+    items: [
+      { name: "Taraboste Chardonnay 2023 (Sec)", w: "0,75 l", p: 720 },
+      { name: "Totem Viorica (Sec)", w: "0,75 l", p: 360 },
+      { name: "Individo Traminer & Sauvignon Blanc (Sec)", w: "0,75 l", p: 360 },
+      { name: "Individo Malbec & Syrah (Sec)", w: "0,75 l", p: 360 },
+      { name: "Taraboste Pinot Noir 2022 (Sec)", w: "0,75 l", p: 870 },
+      { name: "Totem Fetească Neagră (Sec)", w: "0,75 l", p: 360 },
+      { name: "Individo Rară Neagră & Malbec & Syrah (Sec)", w: "0,75 l", p: 360 },
+    ],
+  },
+];

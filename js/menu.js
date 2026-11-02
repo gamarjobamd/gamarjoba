@@ -1,14 +1,20 @@
 /* Gamarjoba — страница полного меню.
 
-   Кухня — страницы бумажного меню картинками: они лежат в menu.html
-   статически (tools/build-menu-pages.mjs), сама картинка не меняется.
-   Поверх неё скрипт раскладывает прозрачные области по координатам из
-   js/menu-hotspots.js: тап по блюду кладёт его в корзину.
+   Кухня и винная карта — страницы картинками: они лежат в menu.html
+   статически (кухня собрана tools/build-menu-pages.mjs, винная карта —
+   вручную, картинки в assets/wine-pages/: 2 страницы источника, не 25,
+   заводить под них отдельный генератор не стали). Сама картинка не
+   меняется. Поверх неё скрипт раскладывает прозрачные области по
+   координатам из js/menu-hotspots.js и js/wine-hotspots.js: тап по
+   позиции кладёт её в корзину. Обе страницы делят один и тот же механизм
+   (buildHotspotsIn), только свой корень, свои координаты и свои данные.
 
-   Барная карта не менялась: карточки рисует menu-template.js. */
+   Бар — списочная разметка: карточки рисует menu-template.js, данные — BAR
+   из menu-data.js. */
 
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let activeGroup = location.hash === "#bar" ? "bar" : "kitchen";
+let activeGroup =
+  location.hash === "#bar" ? "bar" : location.hash === "#wine" ? "wine" : "kitchen";
 
 /* карточная разметка бара */
 const TPL = createMenuTemplate({
@@ -20,17 +26,21 @@ const TPL = createMenuTemplate({
 
 const navEl = document.getElementById("menuNav");
 const pagesEl = document.getElementById("menuPages");
+const winePagesEl = document.getElementById("winePages");
 const sectionsEl = document.getElementById("menuSections");
 const hintEl = document.querySelector(".menu-hint");
 let io, sectionIO;
 
-/* ── Переключение кухня / бар ──
-   Кухня уже в разметке — её только показываем. Бар рисуем при первом
-   переходе и оставляем в DOM: возврат на вкладку не должен ничего ждать. */
+/* ── Переключение кухня / бар / винная карта ──
+   Кухня и винная карта уже в разметке — их только показываем. Бар рисуется
+   при первом переходе на вкладку и остаётся в DOM: возврат на вкладку не
+   должен ничего ждать. */
 let barRendered = false;
 
 function showGroup(group) {
   activeGroup = group;
+  const isKitchen = group === "kitchen";
+  const isWine = group === "wine";
   const isBar = group === "bar";
 
   document.querySelectorAll(".menu-tabs button").forEach((b) =>
@@ -43,10 +53,12 @@ function showGroup(group) {
     barRendered = true;
   }
 
-  pagesEl.hidden = isBar;
+  pagesEl.hidden = !isKitchen;
+  winePagesEl.hidden = !isWine;
   sectionsEl.hidden = !isBar;
   navEl.hidden = !isBar;
-  /* подсказка про тап по блюду — про страницы кухни; у бара свои карточки */
+  /* подсказка про тап по позиции — нужна там, где это картинка с областями
+     поверх (кухня, винная карта); у бара обычные видимые кнопки «+» */
   if (hintEl) hintEl.hidden = isBar;
 
   if (isBar) wireObservers();
@@ -59,10 +71,12 @@ function showGroup(group) {
    всех областей при первом заходе, чтобы гость понял, что тут можно нажимать. */
 const HINT_KEY = "gamarjoba-menu-hinted";
 /* Размеры кнопок в процентах листа — те же, что в CSS. Высота считается
-   из пропорции страницы: лист печатного меню 1600 × 2015. */
+   из пропорции страницы, а она у кухни и винной карты разная (разный
+   источник), поэтому у каждого набора страниц свой pageRatio. */
 const BADGE = 6.4;
 const BADGE_TIGHT = 2.5;
-const PAGE_RATIO = 1600 / 2015;
+const KITCHEN_PAGE_RATIO = 1600 / 2015;
+const WINE_PAGE_RATIO = 1600 / 2244;
 
 /* ── Куда поставить кнопку ──
    Правило одно: кнопка стоит у цены своего блюда — под правым нижним углом
@@ -70,9 +84,9 @@ const PAGE_RATIO = 1600 / 2015;
    скрипт берёт первую, где кнопка никому не мешает. Проверяется три вещи —
    не вышла ли за край листа, не легла ли на блок другого блюда и не
    столкнулась ли с уже поставленной кнопкой. */
-function badgeSpots(spot) {
+function badgeSpots(spot, pageRatio) {
   const d = spot.v != null ? BADGE_TIGHT : BADGE;
-  const dy = d * PAGE_RATIO;
+  const dy = d * pageRatio;
   const right = spot.l + spot.w;
   const bottom = spot.t + spot.h;
 
@@ -108,10 +122,10 @@ function badgeSpots(spot) {
 
 const sameDish = (a, b) => a.sec === b.sec && a.name === b.name;
 
-function placeBadges(spots, placed) {
+function placeBadges(spots, placed, pageRatio) {
   const taken = [];
   placed.forEach(({ spot, btn }) => {
-    const options = badgeSpots(spot);
+    const options = badgeSpots(spot, pageRatio);
     /* волосок пересечения — не помеха: иначе кнопка прыгает на запасную
        точку из-за десятой доли процента */
     const EPS = 0.3;
@@ -138,8 +152,10 @@ function placeBadges(spots, placed) {
   });
 }
 
-function findItem(spot) {
-  const sec = MENU.find((s) => s.id === spot.sec);
+/* sections — MENU для кухни, WINE для винной карты: один и тот же поиск
+   позиции по разделу+названию, разный источник данных */
+function findItem(spot, sections) {
+  const sec = sections.find((s) => s.id === spot.sec);
   const item = sec && sec.items.find((it) => it.name === spot.name);
   if (!item) return null;
   /* строку заказа собирает корзина: формат id один для меню и страниц блюд,
@@ -149,19 +165,24 @@ function findItem(spot) {
   return Cart.line(spot.sec, item.name, item);
 }
 
-function buildHotspots() {
-  if (typeof MENU_HOTSPOTS === "undefined") return;
+/* Раскладывает кликабельные области по одному набору страниц — кухне или
+   винной карте: root — их общий контейнер, hotspots — объект по номеру
+   страницы (MENU_HOTSPOTS / WINE_HOTSPOTS), sections — где искать позицию
+   по имени (MENU / WINE), pageRatio — пропорция самого листа, чтобы кнопка
+   получилась визуально квадратной. Возвращает число расставленных кнопок. */
+function buildHotspotsIn(root, hotspots, sections, pageRatio) {
+  if (!root || !hotspots) return 0;
   const add = tr("dishAdd");
   let made = 0;
 
-  document.querySelectorAll(".menu-pages__page").forEach((page) => {
-    const spots = MENU_HOTSPOTS[page.dataset.page];
+  root.querySelectorAll(".menu-pages__page").forEach((page) => {
+    const spots = hotspots[page.dataset.page];
     if (!spots || page.querySelector(".hotspot")) return;
 
     const placed = [];
 
     spots.forEach((spot) => {
-      const dish = findItem(spot);
+      const dish = findItem(spot, sections);
       if (!dish) return;
 
       const btn = document.createElement("button");
@@ -191,7 +212,9 @@ function buildHotspots() {
       badge.setAttribute("aria-hidden", "true");
       btn.appendChild(badge);
 
-      /* строка варианта — узкая полоса, там кнопка мельче */
+      /* строка варианта — узкая полоса, там кнопка мельче; у винной карты
+         строки тоже идут вплотную, поэтому v: 0 стоит и там, см.
+         js/wine-hotspots.js */
       if (spot.v != null) btn.classList.add("hotspot--tight");
       placed.push({ spot, btn, badge });
 
@@ -199,9 +222,20 @@ function buildHotspots() {
       made++;
     });
 
-    placeBadges(spots, placed);
+    placeBadges(spots, placed, pageRatio);
   });
 
+  return made;
+}
+
+function buildHotspots() {
+  let made = 0;
+  if (typeof MENU_HOTSPOTS !== "undefined") {
+    made += buildHotspotsIn(pagesEl, MENU_HOTSPOTS, MENU, KITCHEN_PAGE_RATIO);
+  }
+  if (typeof WINE_HOTSPOTS !== "undefined") {
+    made += buildHotspotsIn(winePagesEl, WINE_HOTSPOTS, WINE, WINE_PAGE_RATIO);
+  }
   if (made) showHintOnce();
 }
 
@@ -323,7 +357,9 @@ const savedReturn = (() => {
     return null;
   }
 })();
-if (savedReturn && savedReturn.group === "bar") activeGroup = "bar";
+if (savedReturn && (savedReturn.group === "bar" || savedReturn.group === "wine")) {
+  activeGroup = savedReturn.group;
+}
 showGroup(activeGroup);
 revealAll();
 buildHotspots();

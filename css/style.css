@@ -1016,6 +1016,7 @@ body.gr-dark .nav__burger span { background: var(--cream); }
   scrollbar-width: none;
 }
 .menu-nav::-webkit-scrollbar { display: none; }
+.menu-nav[hidden] { display: none; }
 .menu-nav__chip {
   flex: 0 0 auto;
   font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400;
@@ -1269,7 +1270,7 @@ body.gr-dark .nav__burger span { background: var(--cream); }
   transform: translateX(8px);
 }
 .menu-item__row {
-  display: flex; align-items: center; gap: 0.8rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem;
 }
 .menu-item__name {
   font-family: var(--serif);
@@ -1277,6 +1278,13 @@ body.gr-dark .nav__burger span { background: var(--cream); }
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   color: var(--red-dark);
   white-space: nowrap;
+}
+/* объём + цена + кнопка держатся вместе одним блоком: на узком экране при
+   длинном названии переносятся на свою строку и прижимаются вправо,
+   а не разбиваются по отдельности между название и цену */
+.menu-item__price-wrap {
+  display: flex; align-items: baseline; gap: 0.8rem;
+  margin-left: auto;
 }
 .menu-item__star {
   color: var(--red);
@@ -1343,31 +1351,22 @@ body.gr-dark .nav__burger span { background: var(--cream); }
 }
 
 @media (max-width: 640px) {
-  .menu-item__meta { display: none; }
+  .menu-item__meta { font-size: 0.72rem; }
   .menu-item__name { white-space: normal; }
 }
+/* длинные названия (винная карта) на совсем узком экране не втискиваются
+   в одну строку с ценой — объём/цена/кнопка уходят на свою строку под
+   названием, прижатые вправо, вместо наползания друг на друга */
+@media (max-width: 480px) {
+  .menu-item__row { flex-direction: column; align-items: flex-start; }
+  .menu-item__dots { display: none; }
+  .menu-item__price-wrap { width: 100%; justify-content: flex-end; }
+}
 
-/* ── Мини-фото в строке меню ── */
-.menu-item__thumb {
-  flex: 0 0 auto;
-  width: 96px; height: 96px;
-  object-fit: cover;          /* аккуратный кроп по центру, без искажения пропорций */
-  object-position: center;
-  border: 1px solid rgba(200, 16, 46, 0.3);
-  border-radius: 8px;
-  display: block;
-  background: var(--cream-soft);
-}
-@media (max-width: 640px) {
-  .menu-item__thumb { width: 76px; height: 76px; }
-}
-.menu-item--photo { cursor: pointer; }
-.menu-item--photo:hover, .menu-item--link:hover {
+.menu-item--link:hover {
   background: var(--white);
   transform: translateX(8px);
 }
-.menu-item--photo:hover .menu-item__thumb,
-.menu-item--link:hover .menu-item__thumb { border-color: var(--red); }
 
 /* ── Модальная карточка блюда ── */
 .dish-modal {
@@ -1445,10 +1444,13 @@ body.gr-dark .nav__burger span { background: var(--cream); }
 .dish-modal .dish-hero__add { margin-top: 1.2rem; width: 100%; }
 .dish-modal .dish-hero__add[hidden] { display: none; }
 
-/* ── Вкладки Кухня / Бар ── */
+/* ── Вкладки Кухня / Бар / Винная карта ── */
 .menu-tabs {
-  display: flex; justify-content: center; gap: 0.7rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem;
   padding: 0 1.5rem 1.6rem;
+}
+@media (max-width: 480px) {
+  .menu-tabs button { padding: 0.7rem 1.4rem; font-size: 0.82rem; letter-spacing: 0.12em; }
 }
 .menu-tabs button {
   font-family: var(--sans);
@@ -1464,6 +1466,8 @@ body.gr-dark .nav__burger span { background: var(--cream); }
 .menu-tabs button.is-active { background: var(--red); border-color: var(--red); color: var(--white); }
 .menu-tabs button[data-group="bar"] { border-color: var(--blue); color: var(--blue); }
 .menu-tabs button[data-group="bar"].is-active { background: var(--blue); color: var(--white); }
+.menu-tabs button[data-group="wine"] { border-color: var(--wine); color: var(--wine); }
+.menu-tabs button[data-group="wine"].is-active { background: var(--wine); color: var(--white); }
 
 /* барные разделы — синяя линия, зелёный номер (цвета керамики и зелени) */
 .menu-section--bar .menu-section__head { border-bottom-color: var(--blue); }
@@ -1886,112 +1890,11 @@ body.dish-page {
   background: linear-gradient(95deg, #22386f 0%, #2e4f9e 62%, rgba(46, 79, 158, 0.82) 100%);
 }
 
-/* ── Позиция меню: фото + текстовый блок ── */
-.menu-page .menu-section__items {
-  display: flex; flex-direction: column;
-  gap: clamp(1.6rem, 3vw, 2.6rem);
-}
-.menu-page .menu-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1rem, 2.4vw, 2rem);
-  align-items: center;
-  padding: 0;
-  border-bottom: 1px solid rgba(200, 16, 46, 0.16);
-  padding-bottom: clamp(1.4rem, 2.6vw, 2.2rem);
-}
-.menu-page .menu-item--has-img {
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-}
-/* чётные — фото справа, как в печатном коллаже.
-   Меняем сами колонки, а не порядок: иначе фото уедет в широкую колонку. */
-.menu-page .menu-item--has-img:nth-child(even) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
-}
-.menu-page .menu-item--has-img:nth-child(even) .menu-item__media {
-  grid-column: 2; grid-row: 1;
-}
-.menu-page .menu-item--has-img:nth-child(even) .menu-item__body {
-  grid-column: 1; grid-row: 1;
-}
-
-.menu-page .menu-item__media { margin: 0; }
-.menu-page .menu-item__thumb {
-  width: 100%; height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border: none; border-radius: 3px;
-  box-shadow: 0 8px 26px rgba(90, 8, 20, 0.14);
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-}
-.menu-page .menu-item--photo:hover .menu-item__thumb,
-.menu-page .menu-item--link:hover .menu-item__thumb {
-  transform: scale(1.02);
-  box-shadow: 0 14px 34px rgba(90, 8, 20, 0.22);
-}
-.menu-page .menu-item--photo:hover,
-.menu-page .menu-item--link:hover { background: none; transform: none; }
-
-/* название + тянущийся орнамент-вышивка */
-.menu-item__head { display: flex; align-items: center; gap: 0.7rem; }
-.menu-page .menu-item__name {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: #8b1019;
-  white-space: normal;
-}
-.menu-item__orn {
-  flex: 1; min-width: 2rem; height: 18px;
-  background-image: var(--stitch);
-  background-repeat: repeat-x;
-  background-position: left center;
-  opacity: 0.85;
-}
-.menu-page .menu-item__ru {
-  margin-top: 0.5rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #33272a;
-  max-width: 44em;
-}
-/* нижняя строка: вес · цена · «в корзину» */
-.menu-item__foot {
-  display: flex; align-items: baseline; gap: 0.75rem;
-  margin-top: 0.85rem;
-}
-.menu-page .menu-item__foot .menu-item__meta {
-  font-family: var(--serif); font-weight: 600;
-  font-size: 0.92rem; letter-spacing: 0;
-  text-transform: none;
-  color: #8b1019;
-  opacity: 1;
-}
-.menu-page .menu-item__foot .menu-item__price {
-  font-family: var(--serif); font-weight: 900;
-  font-size: 1.5rem;
-  color: #8b1019;
-  min-width: 0;
-}
-.menu-page .menu-item__foot .menu-item__price small {
-  font-family: var(--serif); font-weight: 600;
-  font-size: 0.62em; letter-spacing: 0; text-transform: lowercase;
-  margin-left: 0.15em;
-}
-.menu-item__foot .add-btn { margin-left: auto; }
-
-@media (max-width: 700px) {
-  .menu-page .menu-item--has-img,
-  .menu-page .menu-item--has-img:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-  .menu-page .menu-item--has-img:nth-child(even) .menu-item__media,
-  .menu-page .menu-item--has-img:nth-child(even) .menu-item__body {
-    grid-column: 1; grid-row: auto;
-  }
-  .menu-page .menu-item__thumb { aspect-ratio: 4 / 3; }
-  .menu-page .menu-item__foot .menu-item__meta { font-size: 0.85rem; }
-}
+/* ── Позиция меню: компактная строка без фото ──
+   Название слева, точечный разделитель, объём и цена справа — классический
+   барный список. */
+.menu-page .menu-item__name { color: #8b1019; }
+.menu-page .menu-item__price { color: #8b1019; }
 
 /* ── Мобильная адаптация ── */
 @media (max-width: 760px) {
@@ -2047,27 +1950,4 @@ body.dish-page {
 }
 .menu-item__variants li a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(200, 16, 46, 0.35); }
 .menu-item__variants li a:hover { color: var(--red); }
-
-/* ── Плейсхолдер вместо фото, которого пока нет ──
-   Занимает ту же колонку и те же пропорции, что и снимок: карточка
-   не выпадает из чередования «фото слева / фото справа». ── */
-.menu-item__media--empty {
-  display: flex; align-items: center; justify-content: center;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  background: rgba(200, 16, 46, 0.045);
-  border: 1px dashed rgba(200, 16, 46, 0.25);
-  border-radius: 3px;
-}
-.menu-item__ph {
-  width: 46%; height: 26px;
-  background-image: var(--ornament-red);
-  background-repeat: repeat-x;
-  background-position: center;
-  opacity: 0.4;
-}
-@media (max-width: 700px) {
-  .menu-item__media--empty { aspect-ratio: 16 / 7; }
-}
-
 

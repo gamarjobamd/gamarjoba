@@ -344,6 +344,7 @@ const UI = {
   ),
   tabKitchen: L("Кухня", "Bucătărie", "Kitchen"),
   tabBar: L("Бар", "Bar", "Bar"),
+  tabWine: L("Винная карта", "Carte de vinuri", "Wine list"),
   menuOutro: L(
     "Не можете выбрать? Позвоните — соберём стол под вашу компанию.",
     "Nu vă puteți decide? Sunați-ne — pregătim masa pentru compania voastră.",
