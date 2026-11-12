@@ -1216,260 +1216,155 @@ const MENU_CLOSING = {
   en: "A guest is a gift from God",
 };
 
-/* ── БАР — из барного меню Gamarjoba ── */
+/* ── Барная карта ──
+   Страницы бар-карты — картинки, как у кухни и винной карты (assets/bar-pages/,
+   js/bar-hotspots.js). Здесь — только данные для корзины под областями:
+   название/объём/цена символ в символ из источника (PDF «Bar Meniu», без
+   текстового слоя — сканы Adobe Acrobat). Текстом или карточками это нигде
+   не рисуется, см. [[menu-image-pages-not-cards.md]].
+
+   Разбивка на позиции — по строкам макета, а не по прежней структуре
+   карточек: где раньше несколько сортов были вариантами одного блюда
+   (водка, виски), в макете у каждого сорта своя строка с ценой — своя
+   позиция и свой hotspot. Имена внутри одного раздела должны быть
+   уникальны (id корзины — секция+имя), поэтому у одноимённых позиций из
+   разных строк (Saperavi в «Vinul Casei» и Saperavi в «Vinuri georgiene»)
+   имя уточнено пометкой в скобках. */
 const BAR = [
   {
-    id: "bar-tea",
-    title: L("Чай", "Ceai", "Tea"),
-    ro: "Ceai",
-    note: L(
-      "Авторские чаи — тепло и природные ароматы в каждой чашке.",
-      "Ceaiuri de autor — căldură și arome naturale în fiecare cană.",
-      "House teas — warmth and natural aromas in every cup."
-    ),
-    items: [
-      { name: "Gamarjoba Tea", ru: L("Секретный сбор горных трав и цветов Сванетии, собранных вручную", "Amestec secret de ierburi și flori de munte din Svaneti, culese manual", "A secret blend of hand-picked Svaneti mountain herbs and flowers"), w: "400 ml", p: 90 },
-      { name: "Fresh Berries Tea", ru: L("Витаминный взрыв сочных лесных ягод, кисло-сладкий", "Explozie vitaminizantă de fructe de pădure, dulce-acrișor", "A vitamin burst of forest berries, sweet and tart"), w: "400 ml", p: 90 },
-      { name: L("Каркаде с гранатом", "Hibiscus cu rodie", "Hibiscus with pomegranate"), ru: L("Каркаде с гранатом — освежающий, с лёгкой кислинкой", "Hibiscus cu rodie — răcoritor, ușor acrișor", "Hibiscus with pomegranate — refreshing, lightly tart"), w: "400 ml", p: 90 },
-      { name: "Winter Tea", ru: L("«Оранжевое золото» зимы: облепиха с пряными специями", "„Aurul portocaliu” al iernii: cătină cu mirodenii", "Winter's “orange gold”: sea buckthorn with warm spices"), w: "400 ml", p: 90 },
-      { name: L("Чёрный чай Althaus", "Ceai negru Althaus", "Althaus black tea"), ru: L("Чёрный: Assam · Earl Grey · Mountain Herbs", "Negru: Assam · Earl Grey · Mountain Herbs", "Black: Assam · Earl Grey · Mountain Herbs"), w: "400 ml", p: 60 },
-      { name: L("Зелёный чай Althaus", "Ceai verde Althaus", "Althaus green tea"), ru: L("Зелёный: Sencha Senpai · Jasmin Ting Yuan · Milk Oolong", "Verde: Sencha Senpai · Jasmin Ting Yuan · Milk Oolong", "Green: Sencha Senpai · Jasmin Ting Yuan · Milk Oolong"), w: "400 ml", p: 60 },
-      { name: L("Травяной чай", "Ceai din plante", "Herbal tea"), ru: L("Травяной: Rooibos Vanilla, без кофеина", "Din plante: Rooibos Vanilla, fără cofeină", "Herbal: Rooibos Vanilla, caffeine-free"), w: "400 ml", p: 60 },
-    ],
-  },
-  {
-    id: "bar-coffee",
-    title: L("Кофе", "Cafea", "Coffee"),
-    ro: "Coffee · Iced Coffee",
-    note: L(
-      "Свежеобжаренное зерно. Растительное молоко (миндаль/кокос) — +15 лей.",
-      "Cafea proaspăt prăjită. Lapte vegetal (migdale/cocos) — +15 lei.",
-      "Freshly roasted beans. Plant milk (almond/coconut) — +15 lei."
-    ),
-    items: [
-      { name: "Espresso", w: "30 ml", p: 35 },
-      { name: "Doppio", w: "60 ml", p: 45 },
-      { name: "Americano", w: "140 ml", p: 45 },
-      { name: "Cappuccino", w: "250 ml", p: 45 },
-      { name: "Latte", w: "330 ml", p: 50 },
-      { name: L("Какао с маршмеллоу", "Cacao cu Marshmallow", "Cocoa with marshmallow"), ru: L("Тёплый сливочный напиток с воздушным маршмэллоу", "Băutură caldă și cremoasă cu bezele pufoase", "A warm creamy drink with fluffy marshmallows"), w: "250 ml", p: 55 },
-      { name: "Ice Cappuccino", ru: L("Классика капучино со льдом", "Gustul clasic de cappuccino, cu gheață", "Classic cappuccino over ice"), w: "330 ml", p: 50 },
-      { name: "Ice Bumblebee", ru: L("Многослойный микс эспрессо, апельсинового фреша и карамели", "Mix stratificat de espresso, fresh de portocale și caramel", "A layered mix of espresso, fresh orange and caramel"), w: "330 ml", p: 60 },
-      { name: "Espresso Tonic", ru: L("Крепкий эспрессо и игристый тоник", "Espresso intens și tonic acidulat", "Bold espresso and sparkling tonic"), w: "330 ml", p: 50 },
-    ],
-  },
-  {
     id: "bar-chacha",
-    title: L("Чача", "Chacha", "Chacha"),
-    ro: "Chacha Collection",
     items: [
-      {
-        name: "Chacha Collection",
-        ru: L("Домашняя чача — рюмка 50 мл или бутылка 0,5 л", "Chacha de casă — păhărel 50 ml sau sticlă 0,5 l", "House chacha — a 50 ml shot or a 0.5 l bottle"),
-        variants: [
-          { v: "Muscat · 50 ml", p: 40 }, { v: "Muscat · 0,5 l", p: 360 },
-          { v: L("Слива · 50 ml", "Prune · 50 ml", "Plum · 50 ml"), p: 50 }, { v: L("Слива · 0,5 l", "Prune · 0,5 l", "Plum · 0,5 l"), p: 450 },
-          { v: L("Черешня · 50 ml", "Cireșe · 50 ml", "Cherry · 50 ml"), p: 50 }, { v: L("Черешня · 0,5 l", "Cireșe · 0,5 l", "Cherry · 0,5 l"), p: 450 },
-          { v: L("Перец · 50 ml", "Piper · 50 ml", "Pepper · 50 ml"), p: 50 }, { v: L("Перец · 0,5 l", "Piper · 0,5 l", "Pepper · 0,5 l"), p: 450 },
-          { v: L("Айва · 50 ml", "Gutuie · 50 ml", "Quince · 50 ml"), p: 60 }, { v: L("Айва · 0,5 l", "Gutuie · 0,5 l", "Quince · 0,5 l"), p: 540 },
-        ],
-      },
-      { name: L("Сет чачи", "Chacha Set", "Chacha set"), ru: L("Дегустационный сет — 5 рюмок", "Set de degustare — 5 păhărele", "Tasting set — 5 shots"), w: "5 × 50 ml", p: 200 },
+      { name: "Chacha de Muscat", variants: [{ w: "50 ml", p: 40 }, { w: "500 ml", p: 360 }] },
+      { name: "Chacha de Prune", variants: [{ w: "50 ml", p: 50 }, { w: "500 ml", p: 450 }] },
+      { name: "Chacha de Cireșe", variants: [{ w: "50 ml", p: 50 }, { w: "500 ml", p: 450 }] },
+      { name: "Chacha de Piper", variants: [{ w: "50 ml", p: 50 }, { w: "500 ml", p: 450 }] },
+      { name: "Chacha de Gutuie", variants: [{ w: "50 ml", p: 60 }, { w: "500 ml", p: 540 }] },
+      { name: "Chacha Set", w: "5 × 50 ml", p: 200 },
     ],
   },
   {
     id: "bar-wine",
-    title: L("Вино", "Vin", "Wine"),
-    ro: "Vinul casei · Vinuri georgiene",
-    note: L(
-      "Домашний купаж создан эксклюзивно для Gamarjoba. Вина Грузии — бутылка 750 мл.",
-      "Cupajul casei e creat exclusiv pentru Gamarjoba. Vinuri georgiene — sticlă 750 ml.",
-      "The house blend is made exclusively for Gamarjoba. Georgian wines — 750 ml bottle."
-    ),
     items: [
-      {
-        name: "Vinul Casei",
-        ru: L("Фирменное вино: бокал 150 мл или графин 1 л", "Vinul casei: pahar 150 ml sau carafă 1 l", "House wine: a 150 ml glass or a 1 l carafe"),
-        variants: [
-          { v: L("Rkatsiteli (белое сухое) · бокал", "Rkatsiteli (alb sec) · pahar", "Rkatsiteli (dry white) · glass"), p: 45 },
-          { v: L("Rkatsiteli · графин 1 л", "Rkatsiteli · carafă 1 l", "Rkatsiteli · 1 l carafe"), p: 175 },
-          { v: L("Pirosmani (розе сухое) · бокал", "Pirosmani (rose sec) · pahar", "Pirosmani (dry rosé) · glass"), p: 45 },
-          { v: L("Pirosmani · графин 1 л", "Pirosmani · carafă 1 l", "Pirosmani · 1 l carafe"), p: 175 },
-          { v: L("Saperavi (красное сухое) · бокал", "Saperavi (roșu sec) · pahar", "Saperavi (dry red) · glass"), p: 45 },
-          { v: L("Saperavi · графин 1 л", "Saperavi · carafă 1 l", "Saperavi · 1 l carafe"), p: 175 },
-          { v: L("Kindzmarauli (красное полусухое) · бокал", "Kindzmarauli (roșu demisec) · pahar", "Kindzmarauli (semi-dry red) · glass"), p: 55 },
-          { v: L("Kindzmarauli · графин 1 л", "Kindzmarauli · carafă 1 l", "Kindzmarauli · 1 l carafe"), p: 195 },
-        ],
-      },
-      {
-        name: L("Белые вина Грузии", "Vinuri albe georgiene", "Georgian white wines"),
-        ru: L("Alb / White · 750 мл", "Alb / White · 750 ml", "White · 750 ml"),
-        variants: [
-          { v: L("Kakhuri Mtsvane (сухое)", "Kakhuri Mtsvane (sec)", "Kakhuri Mtsvane (dry)"), p: 370 },
-          { v: L("Tsinandali (сухое)", "Tsinandali (sec)", "Tsinandali (dry)"), p: 370 },
-          { v: L("Tbilisuri (полусухое)", "Tbilisuri (demisec)", "Tbilisuri (semi-dry)"), p: 370 },
-          { v: L("Mtsvane (сухое)", "Mtsvane (sec)", "Mtsvane (dry)"), p: 510 },
-          { v: L("Tvishi (полусладкое)", "Tvishi (demidulce)", "Tvishi (semi-sweet)"), p: 510 },
-        ],
-      },
-      { name: "Saperavi Rose", ru: L("Розе сухое · 750 мл", "Rose sec · 750 ml", "Dry rosé · 750 ml"), w: "750 ml", p: 370 },
-      {
-        name: L("Красные вина Грузии", "Vinuri roșii georgiene", "Georgian red wines"),
-        ru: L("Roșu / Red · 750 мл", "Roșu / Red · 750 ml", "Red · 750 ml"),
-        variants: [
-          { v: L("Saperavi (сухое)", "Saperavi (sec)", "Saperavi (dry)"), p: 370 },
-          { v: L("Kvareli (сухое)", "Kvareli (sec)", "Kvareli (dry)"), p: 370 },
-          { v: L("Kindzmarauli (полусладкое)", "Kindzmarauli (demidulce)", "Kindzmarauli (semi-sweet)"), p: 480 },
-          { v: L("Mukuzani (сухое)", "Mukuzani (sec)", "Mukuzani (dry)"), p: 520 },
-          { v: L("Khvanchkara (полусладкое)", "Khvanchkara (demidulce)", "Khvanchkara (semi-sweet)"), p: 800 },
-        ],
-      },
+      { name: "Rkatsiteli (Vinul Casei)", variants: [{ w: "150 ml", p: 45 }, { w: "1 l", p: 175 }] },
+      { name: "Pirosmani (Vinul Casei)", variants: [{ w: "150 ml", p: 45 }, { w: "1 l", p: 175 }] },
+      { name: "Saperavi (Vinul Casei)", variants: [{ w: "150 ml", p: 45 }, { w: "1 l", p: 175 }] },
+      { name: "Kindzmarauli (Vinul Casei)", variants: [{ w: "150 ml", p: 55 }, { w: "1 l", p: 195 }] },
+      { name: "Tsinandali (Sec)", w: "750 ml", p: 370 },
+      { name: "Mtsvane (Sec)", w: "750 ml", p: 510 },
+      { name: "Alazani Valley (Demisec)", w: "750 ml", p: 370 },
+      { name: "Tvishi (Demisec)", w: "750 ml", p: 510 },
+      { name: "Saperavi Rose (Sec)", w: "750 ml", p: 370 },
+      { name: "Saperavi (Sec)", w: "750 ml", p: 370 },
+      { name: "Otshanuri (Sec)", w: "750 ml", p: 410 },
+      { name: "Mukuzani (Sec)", w: "750 ml", p: 520 },
+      { name: "Kindzmarauli (Demisec)", w: "750 ml", p: 480 },
+      { name: "Khvanchkara (Demisec)", w: "750 ml", p: 800 },
     ],
   },
   {
     id: "bar-cocktails",
-    title: L("Коктейли и игристое", "Cocktailuri și spumante", "Cocktails and sparkling"),
-    ro: "Cocktails Gamarjoba · Sparkling",
     items: [
-      { name: "Chacha Basil Sour", ru: L("Крепость чачи и свежесть базилика с бархатистой текстурой", "Tăria chachei și prospețimea busuiocului, cu textură catifelată", "The strength of chacha and freshness of basil, velvety smooth"), w: "200 ml", p: 90 },
-      { name: "Kindzmarauli Spritz", ru: L("Грузинский ответ классике: киндзмараули, апельсин, пузырьки", "Răspunsul georgian la clasic: Kindzmarauli, portocală, bule", "Georgia's answer to the classic: Kindzmarauli, orange, bubbles"), w: "330 ml", p: 90 },
-      { name: "Tbilisi Sangria", ru: L("Свежие фрукты и выдержанное красное вино", "Fructe proaspete și vin roșu maturat", "Fresh fruit and aged red wine"), w: "330 ml", p: 90 },
-      { name: "Suliko Martini", ru: L("Экзотический микс чачи и гранатового ликёра", "Mix exotic de chacha și lichior de rodie", "An exotic mix of chacha and pomegranate liqueur"), w: "150 ml", p: 90 },
-      {
-        name: L("Игристые вина", "Vinuri spumante", "Sparkling wines"),
-        ru: L("750 мл", "750 ml", "750 ml"),
-        variants: [
-          { v: "Cricova Crisecco (brut)", p: 320 },
-          { v: "Cricova Lacrima Dulce", p: 320 },
-          { v: "Serena 1881 Prosecco DOC Treviso", p: 390 },
-          { v: "Asti Serena 1881 D.O.C.G.", p: 490 },
-          { v: "Cricova Blanc de Noirs", p: 580 },
-        ],
-      },
+      { name: "Chacha Basil Sour", w: "200 ml", p: 90 },
+      { name: "Kindzmarauli Spritz", w: "330 ml", p: 90 },
+      { name: "Tbilisi Sangria", w: "330 ml", p: 90 },
+      { name: "Suliko Martini", w: "150 ml", p: 90 },
+      { name: "Gamarjoba Beer", variants: [{ w: "330 ml", p: 60 }, { w: "500 ml", p: 70 }] },
     ],
   },
   {
     id: "bar-strong",
-    title: L("Крепкие напитки", "Băuturi tari", "Strong drinks"),
-    ro: "Băuturi tari · 40 ml",
     items: [
-      {
-        name: L("Водка", "Vodcă", "Vodka"),
-        variants: [
-          { v: "Hortitsa Platinum", p: 40 },
-          { v: "Absolut", p: 50 },
-          { v: "Grey Goose", p: 90 },
-        ],
-      },
-      {
-        name: L("Виски", "Whiskey", "Whiskey"),
-        variants: [
-          { v: "Jameson", p: 60 },
-          { v: "Jack Daniel's", p: 60 },
-          { v: "Jack Daniel's Honey", p: 60 },
-          { v: "Chivas 12 years old", p: 95 },
-        ],
-      },
-      {
-        name: L("Ром · Текила · Джин", "Rom · Tequila · Gin", "Rum · Tequila · Gin"),
-        variants: [
-          { v: "Captain Morgan Spiced Gold/Dark", p: 60 },
-          { v: "Jose Cuervo Silver/Reposado", p: 60 },
-          { v: "Gordon's London Dry Gin", p: 60 },
-        ],
-      },
-      {
-        name: L("Коньяк и дивин", "Cognac & Divin", "Cognac & Divin"),
-        variants: [
-          { v: L("Cricova 5 лет", "Cricova 5 ani", "Cricova 5 years"), p: 50 },
-          { v: L("Cricova 7 лет", "Cricova 7 ani", "Cricova 7 years"), p: 60 },
-          { v: L("Bucuria 10 лет", "Bucuria 10 ani", "Bucuria 10 years"), p: 80 },
-          { v: "Hennessy VS", p: 140 },
-        ],
-      },
-      { name: "Jagermeister", ru: L("Дижестив", "Digestiv", "Digestif"), w: "40 ml", p: 60 },
+      { name: "Hortița Platinum", w: "40 ml", p: 40 },
+      { name: "Absolut", w: "40 ml", p: 50 },
+      { name: "Grey Goose", w: "40 ml", p: 90 },
+      { name: "Jameson", w: "40 ml", p: 60 },
+      { name: "Jack Daniel's", w: "40 ml", p: 60 },
+      { name: "Jack Daniel's Honey", w: "40 ml", p: 60 },
+      { name: "Chivas 12 years old", w: "40 ml", p: 95 },
+      { name: "Captain Morgan Spiced Gold/Dark", w: "40 ml", p: 60 },
+      { name: "Jose Cuervo Silver/Reposado", w: "40 ml", p: 60 },
+      { name: "Gordon's London Dry Gin", w: "40 ml", p: 60 },
+      { name: "Cricova 5 ani", w: "40 ml", p: 50 },
+      { name: "Cricova 7 ani", w: "40 ml", p: 60 },
+      { name: "Bucuria 10 ani", w: "40 ml", p: 80 },
+      { name: "Hennessy VS", w: "40 ml", p: 140 },
+      { name: "Jägermeister", w: "40 ml", p: 60 },
+    ],
+  },
+  {
+    id: "bar-sparkling",
+    items: [
+      { name: "Cricova Crisecco (Brut)", w: "750 ml", p: 320 },
+      { name: "Cricova Lacrima Dulce", w: "750 ml", p: 320 },
+      { name: "Cricova Blanc de Noirs", w: "750 ml", p: 580 },
+      { name: "D'OR Brut (Georgia)", w: "750 ml", p: 390 },
+      { name: "Serena 1881 Prosecco DOC Treviso", w: "750 ml", p: 390 },
+      { name: "Asti Serena 1881 D.O.C.G.", w: "750 ml", p: 490 },
     ],
   },
   {
     id: "bar-beer",
-    title: L("Пиво", "Bere", "Beer"),
-    ro: "Bere la halbă · la sticlă",
     items: [
-      {
-        name: "Gamarjoba Beer",
-        ru: L("Рекомендация дома: лагер с сиропом из граната", "Recomandarea casei: bere lager cu sirop de rodie", "The house special: lager with pomegranate syrup"),
-        variants: [
-          { v: "330 ml", p: 60 },
-          { v: "500 ml", p: 70 },
-        ],
-      },
-      {
-        name: L("Разливное", "La halbă (draft)", "On draft"),
-        variants: [
-          { v: "Efes Pilsener Lager · 500 ml", p: 60 },
-          { v: "Hofbrau Original/Weisse · 330 ml", p: 65 },
-          { v: "Hofbrau Original/Weisse · 500 ml", p: 85 },
-          { v: "Hoegaarden · 330 ml", p: 70 },
-          { v: "Hoegaarden · 500 ml", p: 90 },
-          { v: "Franziskaner Weissbier · 330 ml", p: 70 },
-          { v: "Franziskaner Weissbier · 500 ml", p: 90 },
-        ],
-      },
-      {
-        name: L("Бутылочное", "La sticlă", "Bottled"),
-        variants: [
-          { v: "Corona Extra / N/A · 330 ml", p: 80 },
-          { v: "Leffe Blonde / Brune · 330 ml", p: 80 },
-          { v: "Hofbrau Original / Weisse · 500 ml", p: 85 },
-        ],
-      },
+      { name: "Efes Pilsener Lager", w: "500 ml", p: 60 },
+      { name: "Hoegaarden", w: "500 ml", p: 80 },
+      { name: "Franziskaner Weissbier", w: "500 ml", p: 90 },
+      { name: "Hofbrau Original/Weisse (la halbă)", w: "500 ml", p: 85 },
+      { name: "Corona Extra / N/A", w: "330 ml", p: 80 },
+      { name: "Leffe Blonde / Brune", w: "330 ml", p: 80 },
+      { name: "Hofbrau Original/Weisse (la sticlă)", w: "500 ml", p: 90 },
+      { name: "ENGEL nefiltrata / N/A", w: "500 ml", p: 85 },
     ],
   },
   {
     id: "bar-soft",
-    title: L("Лимонады и безалкогольное", "Limonadă și băuturi soft", "Lemonades and soft drinks"),
-    ro: "Limonadă · Soft drinks",
     items: [
+      { name: "Zedazeni", w: "500 ml", p: 60 },
+      { name: "Borjomi", w: "500 ml", p: 75 },
+      { name: "SNO", variants: [{ w: "500 ml", p: 50 }, { w: "1000 ml", p: 80 }] },
+      { name: "Kobi", w: "500 ml", p: 50 },
+      { name: "Compot", w: "1 l", p: 100 },
+      { name: "Mors", w: "1 l", p: 120 },
       {
         name: "Limonadă Georgiană",
-        ru: L("Домашние лимонады — натуральная свежесть", "Limonade de casă — prospețime naturală", "Homemade lemonades — natural freshness"),
         variants: [
-          { v: L("Kiwi Basil — киви и базилик", "Kiwi Basil — kiwi și busuioc", "Kiwi Basil — kiwi and basil"), p: 70 },
-          { v: L("Ruby Georgia — гранат и лесные ягоды", "Ruby Georgia — rodie și fructe de pădure", "Ruby Georgia — pomegranate and forest berries"), p: 70 },
-          { v: L("Pear Flower — груша и цветы бузины", "Pear Flower — pară și flori de soc", "Pear Flower — pear and elderflower"), p: 70 },
+          { label: "Kiwi Basil", p: 70 },
+          { label: "Ruby Georgia", p: 70 },
+          { label: "Pear Flower", p: 70 },
         ],
       },
-      { name: "Zedazeni", ru: L("Грузинский лимонад: тархун, груша, крем-сода, лимон, фейхоа, саперави", "Limonadă georgiană: tarhon, pere, crem-soda, lămâie, feijoa, saperavi", "Georgian lemonade: tarragon, pear, cream soda, lemon, feijoa, saperavi"), w: "500 ml", p: 60 },
-      { name: "Compot", ru: L("Домашний компот из отборных фруктов", "Compot de casă din fructe alese", "Homemade fruit compote"), w: "1 l", p: 100 },
-      { name: "Mors", ru: L("Морс из лесных ягод", "Mors din fructe de pădure", "Forest berry mors"), w: "1 l", p: 120 },
-      {
-        name: "Fresh",
-        ru: L("Свежевыжатые соки", "Sucuri proaspăt stoarse", "Freshly squeezed juices"),
-        variants: [
-          { v: L("Апельсин / Грейпфрут · 250 мл", "Portocale / Grapefruit · 250 ml", "Orange / Grapefruit · 250 ml"), p: 70 },
-          { v: L("Гранат · 250 мл", "Rodie · 250 ml", "Pomegranate · 250 ml"), p: 120 },
-        ],
-      },
-      { name: "Borjomi", ru: L("Легендарная грузинская минеральная вода", "Legendara apă minerală georgiană", "The legendary Georgian mineral water"), w: "500 ml", p: 75 },
-      {
-        name: "SNO / KOBI",
-        ru: L("Грузинская вода — плоская и минеральная", "Apă georgiană — plată și minerală", "Georgian water — still and mineral"),
-        variants: [
-          { v: "SNO · 500 ml", p: 50 },
-          { v: "SNO · 1 l", p: 80 },
-          { v: L("KOBI минеральная · 500 мл", "KOBI minerală · 500 ml", "KOBI mineral · 500 ml"), p: 50 },
-        ],
-      },
-      {
-        name: L("Софт-напитки", "Băuturi răcoritoare", "Soft drinks"),
-        variants: [
-          { v: L("Jaffa (апельсин/мультифрукт/томат/яблоко) · 250 мл", "Jaffa (portocale/multifruct/roșii/mere) · 250 ml", "Jaffa (orange/multifruit/tomato/apple) · 250 ml"), p: 45 },
-          { v: "Pepsi / 7UP / Mirinda · 250 ml", p: 40 },
-          { v: "Evervess Tonic · 250 ml", p: 40 },
-          { v: "Morshynska · 330 ml", p: 40 },
-          { v: "Morshynska · 750 ml", p: 70 },
-        ],
-      },
+      { name: "Orange / Grapefruit Fresh", w: "250 ml", p: 70 },
+      { name: "Pomegranate Fresh", w: "250 ml", p: 120 },
+      { name: "Jaffa Portocale / Multifructe / Roșii / Mere", w: "250 ml", p: 45 },
+      { name: "Pepsi / 7UP / Mirinda", w: "250 ml", p: 40 },
+      { name: "Evervess Tonic", w: "250 ml", p: 40 },
+      { name: "Morshynska", variants: [{ w: "330 ml", p: 40 }, { w: "750 ml", p: 70 }] },
+    ],
+  },
+  {
+    id: "bar-tea",
+    items: [
+      { name: "Fresh Berries Tea", w: "400 ml", p: 90 },
+      { name: "Hibiscus with pomegranate", w: "400 ml", p: 90 },
+      { name: "Winter Tea", w: "400 ml", p: 90 },
+      { name: "Gamarjoba Tea", w: "400 ml", p: 90 },
+      { name: "Ceai Negru Althaus", w: "400 ml", p: 60 },
+      { name: "Ceai Verde Althaus", w: "400 ml", p: 60 },
+      { name: "Ceai din Plante Althaus", w: "400 ml", p: 60 },
+    ],
+  },
+  {
+    id: "bar-coffee",
+    items: [
+      { name: "Espresso", w: "30 ml", p: 35 },
+      { name: "Doppio", w: "60 ml", p: 45 },
+      { name: "Americano", w: "140 ml", p: 45 },
+      { name: "Cappuccino", w: "180 ml", p: 45 },
+      { name: "Latte", w: "250 ml", p: 50 },
+      { name: "Cacao cu Marshmallow", w: "250 ml", p: 55 },
+      { name: "Lapte Vegetal (Migdale / Cocos)", w: "+100 ml", p: 15 },
+      { name: "Ice Cappuccino", w: "330 ml", p: 50 },
+      { name: "Ice Bumblebee", w: "330 ml", p: 60 },
+      { name: "Espresso Tonic", w: "330 ml", p: 50 },
     ],
   },
 ];

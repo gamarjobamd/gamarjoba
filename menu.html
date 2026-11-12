@@ -32,6 +32,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-normal-cyrillic.woff2" crossorigin />
   <link rel="stylesheet" href="css/fonts.css?v=41" />
   <link rel="stylesheet" href="css/style.css?v=41" />
+  <link rel="stylesheet" href="css/cookie-consent.css?v=41" />
 </head>
 <body class="menu-page">
 
@@ -73,11 +74,6 @@
       <button type="button" data-group="bar" data-i18n="tabBar">Бар</button>
       <button type="button" data-group="wine" data-i18n="tabWine">Винная карта</button>
     </div>
-
-    <!-- Лента разделов принадлежит барной карте: её наполняет menu.js.
-         У кухни и винной карты разделов нет — там страницы печатного
-         макета картинками. -->
-    <nav class="menu-nav" id="menuNav" aria-label="Разделы бара" hidden></nav>
 
     <!-- Одна подсказка на всё меню: у блюд подписей нет -->
     <p class="menu-hint" data-i18n="menuHint">Нажмите на блюдо, чтобы добавить его в корзину</p>
@@ -321,15 +317,17 @@
       <!-- END:menu-text --></div>
 
     <!-- Винная карта: страницы карты вин картинками, тем же способом, что и
-         кухня выше (без скрипта-сборщика — здесь всего 2 страницы источника:
-         обложка и содержание). Области заказа поверх раскладывает menu.js
-         по координатам из js/wine-hotspots.js. Пересборка: те же команды,
-         что в tools/build-menu-pages.mjs, на страницах из ~/Downloads. -->
+         кухня выше (без скрипта-сборщика — здесь всего 3 страницы источника:
+         обложка, коллекция Саперави, остальные коллекции; страницу с QR/
+         контактами из присланного PDF не используем — она уже есть в футере
+         сайта). Области заказа поверх раскладывает menu.js по координатам из
+         js/wine-hotspots.js. Пересборка: те же команды, что в
+         tools/build-menu-pages.mjs, на страницах из присланного PDF. -->
     <div class="menu-pages" id="winePages" hidden>
       <div class="menu-pages__page" data-page="01">
         <picture>
           <source srcset="assets/wine-pages/01.webp" type="image/webp" />
-          <img class="menu-pages__img" src="assets/wine-pages/01.jpg" width="1600" height="2244"
+          <img class="menu-pages__img" src="assets/wine-pages/01.jpg" width="1600" height="4488"
                alt="Винная карта Gamarjoba, стр. 1: обложка «Carta de Vin»"
                loading="lazy" decoding="async" />
         </picture>
@@ -337,15 +335,74 @@
       <div class="menu-pages__page" data-page="02">
         <picture>
           <source srcset="assets/wine-pages/02.webp" type="image/webp" />
-          <img class="menu-pages__img" src="assets/wine-pages/02.jpg" width="1600" height="2244"
-               alt="Винная карта Gamarjoba, стр. 2: коллекции Саперави, Aproape, Aurelius, Mimi, Chateau Vartely"
+          <img class="menu-pages__img" src="assets/wine-pages/02.jpg" width="1600" height="4488"
+               alt="Винная карта Gamarjoba, стр. 2: коллекция Саперави"
+               loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="menu-pages__page" data-page="03">
+        <picture>
+          <source srcset="assets/wine-pages/03.webp" type="image/webp" />
+          <img class="menu-pages__img" src="assets/wine-pages/03.jpg" width="1600" height="4488"
+               alt="Винная карта Gamarjoba, стр. 3: коллекции Aproape, Aurelius, Mimi, Chateau Vartely"
                loading="lazy" decoding="async" />
         </picture>
       </div>
     </div>
 
-    <!-- Барная карта: карточки рисует menu.js при переходе на вкладку -->
-    <div class="menu-sections" id="menuSections" hidden></div>
+    <!-- Барная карта: страницы бар-меню картинками, тем же способом, что
+         кухня и винная карта. Области заказа — по координатам из
+         js/bar-hotspots.js. -->
+    <div class="menu-pages" id="barPages" hidden>
+      <div class="menu-pages__page" data-page="01">
+        <picture>
+          <source srcset="assets/bar-pages/01.webp" type="image/webp" />
+          <img class="menu-pages__img" src="assets/bar-pages/01.jpg" width="1600" height="3393"
+               alt="Барная карта Gamarjoba, стр. 1: обложка «Bar Meniu»"
+               loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="menu-pages__page" data-page="02">
+        <picture>
+          <source srcset="assets/bar-pages/02.webp" type="image/webp" />
+          <img class="menu-pages__img" src="assets/bar-pages/02.jpg" width="1600" height="3393"
+               alt="Барная карта Gamarjoba, стр. 2: чача, вино домашнее и грузинское, коктейли"
+               loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="menu-pages__page" data-page="03">
+        <picture>
+          <source srcset="assets/bar-pages/03.webp" type="image/webp" />
+          <img class="menu-pages__img" src="assets/bar-pages/03.jpg" width="1600" height="3393"
+               alt="Барная карта Gamarjoba, стр. 3: крепкие напитки, игристое, пиво"
+               loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="menu-pages__page" data-page="04">
+        <picture>
+          <source srcset="assets/bar-pages/04.webp" type="image/webp" />
+          <img class="menu-pages__img" src="assets/bar-pages/04.jpg" width="1600" height="3393"
+               alt="Барная карта Gamarjoba, стр. 4: лимонады и безалкогольные напитки"
+               loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="menu-pages__page" data-page="05">
+        <picture>
+          <source srcset="assets/bar-pages/05.webp" type="image/webp" />
+          <img class="menu-pages__img" src="assets/bar-pages/05.jpg" width="1600" height="3393"
+               alt="Барная карта Gamarjoba, стр. 5: чай"
+               loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="menu-pages__page" data-page="06">
+        <picture>
+          <source srcset="assets/bar-pages/06.webp" type="image/webp" />
+          <img class="menu-pages__img" src="assets/bar-pages/06.jpg" width="1600" height="3393"
+               alt="Барная карта Gamarjoba, стр. 6: кофе"
+               loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </div>
 
     <section class="menu-outro">
       <p class="menu-outro__text reveal-lines" data-i18n="menuOutro"></p>
@@ -1799,11 +1856,12 @@
   <!-- END:menu-jsonld -->
 
   <script src="js/i18n.js?v=41"></script>
-  <script src="js/menu-data.js?v=41"></script>
+  <script src="js/menu-data.js?v=42"></script>
   <script src="js/menu-hotspots.js?v=41"></script>
-  <script src="js/wine-hotspots.js?v=41"></script>
-  <script src="js/menu-template.js?v=41"></script>
+  <script src="js/wine-hotspots.js?v=42"></script>
+  <script src="js/bar-hotspots.js?v=42"></script>
   <script src="js/cart.js?v=41"></script>
-  <script src="js/menu.js?v=41"></script>
+  <script src="js/menu.js?v=42"></script>
+  <script src="js/cookie-consent.js?v=41" defer></script>
 </body>
 </html>

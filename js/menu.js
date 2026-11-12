@@ -1,42 +1,25 @@
 /* Gamarjoba — страница полного меню.
 
-   Кухня и винная карта — страницы картинками: они лежат в menu.html
-   статически (кухня собрана tools/build-menu-pages.mjs, винная карта —
-   вручную, картинки в assets/wine-pages/: 2 страницы источника, не 25,
-   заводить под них отдельный генератор не стали). Сама картинка не
-   меняется. Поверх неё скрипт раскладывает прозрачные области по
-   координатам из js/menu-hotspots.js и js/wine-hotspots.js: тап по
-   позиции кладёт её в корзину. Обе страницы делят один и тот же механизм
-   (buildHotspotsIn), только свой корень, свои координаты и свои данные.
-
-   Бар — списочная разметка: карточки рисует menu-template.js, данные — BAR
-   из menu-data.js. */
+   Кухня, бар и винная карта — страницы картинками: они лежат в menu.html
+   статически (кухня собрана tools/build-menu-pages.mjs, бар и винная
+   карта — вручную, картинки в assets/bar-pages/ и assets/wine-pages/,
+   отдельный генератор под них не заводили). Сама картинка не меняется.
+   Поверх неё скрипт раскладывает прозрачные области по координатам из
+   js/menu-hotspots.js, js/bar-hotspots.js и js/wine-hotspots.js: тап по
+   позиции кладёт её в корзину. Все три набора страниц делят один и тот же
+   механизм (buildHotspotsIn), только свой корень, свои координаты и свои
+   данные. */
 
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let activeGroup =
   location.hash === "#bar" ? "bar" : location.hash === "#wine" ? "wine" : "kitchen";
 
-/* карточная разметка бара */
-const TPL = createMenuTemplate({
-  lang: LANG,
-  langs: I18N_LANGS,
-  ui: UI,
-  allergens: ALLERGENS,
-});
-
-const navEl = document.getElementById("menuNav");
 const pagesEl = document.getElementById("menuPages");
 const winePagesEl = document.getElementById("winePages");
-const sectionsEl = document.getElementById("menuSections");
-const hintEl = document.querySelector(".menu-hint");
-let io, sectionIO;
+const barPagesEl = document.getElementById("barPages");
+let io;
 
-/* ── Переключение кухня / бар / винная карта ──
-   Кухня и винная карта уже в разметке — их только показываем. Бар рисуется
-   при первом переходе на вкладку и остаётся в DOM: возврат на вкладку не
-   должен ничего ждать. */
-let barRendered = false;
-
+/* ── Переключение кухня / бар / винная карта ── */
 function showGroup(group) {
   activeGroup = group;
   const isKitchen = group === "kitchen";
@@ -47,21 +30,9 @@ function showGroup(group) {
     b.classList.toggle("is-active", b.dataset.group === group)
   );
 
-  if (isBar && !barRendered) {
-    navEl.innerHTML = TPL.renderNav(BAR, true);
-    sectionsEl.innerHTML = TPL.renderSections(BAR, true);
-    barRendered = true;
-  }
-
   pagesEl.hidden = !isKitchen;
   winePagesEl.hidden = !isWine;
-  sectionsEl.hidden = !isBar;
-  navEl.hidden = !isBar;
-  /* подсказка про тап по позиции — нужна там, где это картинка с областями
-     поверх (кухня, винная карта); у бара обычные видимые кнопки «+» */
-  if (hintEl) hintEl.hidden = isBar;
-
-  if (isBar) wireObservers();
+  barPagesEl.hidden = !isBar;
 }
 
 /* ── Области заказа поверх страниц меню ──
@@ -71,12 +42,13 @@ function showGroup(group) {
    всех областей при первом заходе, чтобы гость понял, что тут можно нажимать. */
 const HINT_KEY = "gamarjoba-menu-hinted";
 /* Размеры кнопок в процентах листа — те же, что в CSS. Высота считается
-   из пропорции страницы, а она у кухни и винной карты разная (разный
+   из пропорции страницы, а она у кухни, бара и винной карты разная (разный
    источник), поэтому у каждого набора страниц свой pageRatio. */
 const BADGE = 6.4;
 const BADGE_TIGHT = 2.5;
 const KITCHEN_PAGE_RATIO = 1600 / 2015;
-const WINE_PAGE_RATIO = 1600 / 2244;
+const WINE_PAGE_RATIO = 1600 / 4488;
+const BAR_PAGE_RATIO = 1600 / 3393;
 
 /* ── Куда поставить кнопку ──
    Правило одно: кнопка стоит у цены своего блюда — под правым нижним углом
@@ -236,6 +208,9 @@ function buildHotspots() {
   if (typeof WINE_HOTSPOTS !== "undefined") {
     made += buildHotspotsIn(winePagesEl, WINE_HOTSPOTS, WINE, WINE_PAGE_RATIO);
   }
+  if (typeof BAR_HOTSPOTS !== "undefined") {
+    made += buildHotspotsIn(barPagesEl, BAR_HOTSPOTS, BAR, BAR_PAGE_RATIO);
+  }
   if (made) showHintOnce();
 }
 
@@ -286,8 +261,8 @@ function showHintOnce() {
 }
 
 /* ── Проявление при прокрутке ──
-   Обложка и подпись под ней размечены .reveal и без наблюдателя остались
-   бы прозрачными, поэтому он работает всегда, а не только на баре. */
+   Обложка и подпись под ней размечены .reveal — без наблюдателя остались
+   бы прозрачными. */
 function revealAll() {
   if (!io) {
     io = new IntersectionObserver(
@@ -304,41 +279,6 @@ function revealAll() {
   document
     .querySelectorAll(".reveal:not(.is-visible), .reveal-lines:not(.is-visible)")
     .forEach((el) => io.observe(el));
-}
-
-/* ── Наблюдатель бара: активный чип раздела ── */
-function wireObservers() {
-  if (sectionIO) sectionIO.disconnect();
-  revealAll();
-
-  document.querySelectorAll(".menu-section").forEach((sec) => {
-    sec.querySelectorAll(".menu-item").forEach((it, i) => {
-      it.style.transitionDelay = `${Math.min(i, 6) * 60}ms`;
-    });
-  });
-
-  const chips = [...document.querySelectorAll(".menu-nav__chip")];
-  /* Активный чип подводим сдвигом самой ленты. scrollIntoView здесь не
-     годится: лента липкая, и браузер тащит к её нелипкой позиции всю
-     страницу — меню отскакивало бы к началу при каждом новом разделе. */
-  const centerChip = (chip) => {
-    const left = chip.offsetLeft - (navEl.clientWidth - chip.offsetWidth) / 2;
-    navEl.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  };
-  sectionIO = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        chips.forEach((c) =>
-          c.classList.toggle("is-active", c.dataset.section === entry.target.id)
-        );
-        const active = chips.find((c) => c.classList.contains("is-active"));
-        if (active) centerChip(active);
-      });
-    },
-    { rootMargin: "-20% 0px -70% 0px" }
-  );
-  document.querySelectorAll(".menu-section").forEach((s) => sectionIO.observe(s));
 }
 
 /* ── Вкладки ── */

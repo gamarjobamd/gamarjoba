@@ -32,8 +32,8 @@ const ctx = createContext(sb);
 for (const f of ["js/i18n.js", "js/menu-data.js", "js/data.js", "js/menu-full.js"]) {
   runInContext(read(f), ctx, { filename: f });
 }
-const { UI, MENU, BAR, DISHES, DISH_FULL } = runInContext(
-  "({ UI, MENU, BAR, DISHES, DISH_FULL })", ctx);
+const { UI, MENU, DISHES, DISH_FULL } = runInContext(
+  "({ UI, MENU, DISHES, DISH_FULL })", ctx);
 
 const rows = [];
 const add = (key, v) => {
@@ -45,7 +45,10 @@ const add = (key, v) => {
 /* ── интерфейс ── */
 for (const [k, v] of Object.entries(UI)) add(`ui.${k}`, v);
 
-/* ── меню и бар ── */
+/* ── меню ──
+   Бар и винная карта сюда не попадают: их позиции нигде не рендерятся
+   текстом (страницы картинками + hotspots), переводить нечего, см.
+   [[menu-image-pages-not-cards.md]]. */
 const group = (data, prefix) => {
   for (const sec of data) {
     add(`${prefix}.${sec.id}.title`, sec.title);
@@ -68,7 +71,6 @@ const group = (data, prefix) => {
   }
 };
 group(MENU, "menu");
-group(BAR, "bar");
 
 /* ── фирменные блюда ── */
 for (const d of DISHES) {
