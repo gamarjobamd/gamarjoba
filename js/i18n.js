@@ -141,6 +141,7 @@ const UI = {
     "Meniu corporativ — Gamarjoba",
     "Corporate menu — Gamarjoba"
   ),
+  promoViewMenu: L("Смотреть в меню", "Vezi în meniu", "View in menu"),
 
   introText: L(
     "<strong>Хачапури</strong> из глиняной печи, <strong>хинкали</strong> с горячим бульоном, <strong>мясо на живых углях</strong> и вино из квеври. Мы готовим так, как готовят дома в Грузии, — <em>щедро и без спешки.</em>",
@@ -403,6 +404,8 @@ const UI = {
   tabKitchen: L("Кухня", "Bucătărie", "Kitchen"),
   tabBar: L("Бар", "Bar", "Bar"),
   tabWine: L("Винная карта", "Carte de vinuri", "Wine list"),
+  tabRevelion: L("Ревелион 2027", "Revelion 2027", "Revelion 2027"),
+  tabCorporativ: L("Корпоратив", "Meniu corporativ", "Corporate menu"),
   menuOutro: L(
     "Не можете выбрать? Позвоните — соберём стол под вашу компанию.",
     "Nu vă puteți decide? Sunați-ne — pregătim masa pentru compania voastră.",

@@ -11,28 +11,36 @@
    данные. */
 
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let activeGroup =
-  location.hash === "#bar" ? "bar" : location.hash === "#wine" ? "wine" : "kitchen";
+const HASH_GROUPS = ["bar", "wine", "revelion", "corporativ"];
+let activeGroup = HASH_GROUPS.includes(location.hash.slice(1))
+  ? location.hash.slice(1)
+  : "kitchen";
 
 const pagesEl = document.getElementById("menuPages");
 const winePagesEl = document.getElementById("winePages");
 const barPagesEl = document.getElementById("barPages");
+const revelionPagesEl = document.getElementById("revelionPages");
+const corporativPagesEl = document.getElementById("corporativPages");
+const menuHintEl = document.querySelector(".menu-hint");
+/* Ревелион и корпоратив — готовые сеты картинкой, без кликабельных
+   областей: подсказка "нажмите на блюдо" тут не к месту. */
+const NO_HOTSPOT_GROUPS = ["revelion", "corporativ"];
 let io;
 
-/* ── Переключение кухня / бар / винная карта ── */
+/* ── Переключение между разделами меню ── */
 function showGroup(group) {
   activeGroup = group;
-  const isKitchen = group === "kitchen";
-  const isWine = group === "wine";
-  const isBar = group === "bar";
 
   document.querySelectorAll(".menu-tabs button").forEach((b) =>
     b.classList.toggle("is-active", b.dataset.group === group)
   );
 
-  pagesEl.hidden = !isKitchen;
-  winePagesEl.hidden = !isWine;
-  barPagesEl.hidden = !isBar;
+  pagesEl.hidden = group !== "kitchen";
+  winePagesEl.hidden = group !== "wine";
+  barPagesEl.hidden = group !== "bar";
+  revelionPagesEl.hidden = group !== "revelion";
+  corporativPagesEl.hidden = group !== "corporativ";
+  if (menuHintEl) menuHintEl.hidden = NO_HOTSPOT_GROUPS.includes(group);
 }
 
 /* ── Области заказа поверх страниц меню ──

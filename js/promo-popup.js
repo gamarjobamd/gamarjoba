@@ -30,12 +30,14 @@
       img: "assets/promo/revelion-2027.jpg",
       webp: "assets/promo/revelion-2027.webp",
       altKey: "promoRevelionAlt",
+      menuHash: "revelion",
     },
     {
       id: "promoCorporativ",
       img: "assets/promo/corporativ-2027.jpg",
       webp: "assets/promo/corporativ-2027.webp",
       altKey: "promoCorporateAlt",
+      menuHash: "corporativ",
     },
   ];
 
@@ -58,6 +60,9 @@
           </a>
           <a class="hero__cta hero__cta--ghost" href="https://wa.me/37369904304?text=${encodeURIComponent(alt)}" target="_blank" rel="noopener">
             <span>${tr("bookWhatsApp")}</span>
+          </a>
+          <a class="hero__cta hero__cta--ghost" href="/menu#${promo.menuHash}">
+            <span>${tr("promoViewMenu")}</span>
           </a>
         </div>
       </div>`;
