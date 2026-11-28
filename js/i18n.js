@@ -131,6 +131,16 @@ const UI = {
   ),
   bookCta: L("Забронировать стол", "Rezervă o masă", "Book a table"),
   bookWhatsApp: L("Написать в WhatsApp", "Scrie pe WhatsApp", "Message on WhatsApp"),
+  promoRevelionAlt: L(
+    "Меню Ревелион 2027 — Gamarjoba",
+    "Meniu Revelion 2027 — Gamarjoba",
+    "Revelion 2027 menu — Gamarjoba"
+  ),
+  promoCorporateAlt: L(
+    "Корпоративное меню — Gamarjoba",
+    "Meniu corporativ — Gamarjoba",
+    "Corporate menu — Gamarjoba"
+  ),
 
   introText: L(
     "<strong>Хачапури</strong> из глиняной печи, <strong>хинкали</strong> с горячим бульоном, <strong>мясо на живых углях</strong> и вино из квеври. Мы готовим так, как готовят дома в Грузии, — <em>щедро и без спешки.</em>",

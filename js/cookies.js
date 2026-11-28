@@ -83,6 +83,17 @@ const STORAGE_ITEMS = [
     ),
     ttl: L("До закрытия вкладки", "Până la închiderea filei", "Until you close the tab"),
   },
+  {
+    key: "gamarjoba-promo-2027-seen",
+    kind: "localStorage",
+    source: "js/promo-popup.js",
+    purpose: L(
+      "Отметка, что вы уже видели всплывающие баннеры с праздничными меню (Ревелион и корпоративное), — чтобы не показывать их снова при следующих заходах.",
+      "Marcaj că ați văzut deja bannerele cu meniurile de sărbători (Revelion și corporativ) — ca să nu vi se mai arate la vizitele următoare.",
+      "A mark that you've already seen the holiday-menu popups (Revelion and corporate), so they don't show again on later visits."
+    ),
+    ttl: L("До очистки браузера", "Până la ștergerea datelor din browser", "Until you clear your browser"),
+  },
 ];
 
 /* ── Рендер ── */
