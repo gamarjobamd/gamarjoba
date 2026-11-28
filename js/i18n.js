@@ -179,6 +179,54 @@ const UI = {
   navCookies: L("Настройки cookie", "Setări cookie", "Cookie settings"),
   footerCookies: L("Cookie и данные", "Cookie și date", "Cookies and data"),
 
+  /* ── Баннер согласия на cookie ──
+     Ставится js/cookie-consent.js. Тон — как на остальном сайте:
+     коротко и по-человечески, без юридических формул. Юридический
+     текст живёт на /cookies/, сюда он не дублируется.
+
+     ВАЖНО: ccAnalyticsText и ccMarketingText сейчас честно говорят,
+     что ни аналитики, ни маркетинга на сайте нет. Появится первый
+     такой скрипт — эти две строки надо переписать. ── */
+  ccTitle: L("Cookie на этом сайте", "Cookie pe acest site", "Cookies on this site"),
+  ccText: L(
+    "Необходимые нужны, чтобы работали корзина и выбор языка. Всё остальное включим, только если вы разрешите.",
+    "Cele necesare fac să funcționeze coșul și alegerea limbii. Restul le pornim doar dacă ne permiteți.",
+    "The necessary ones keep the cart and the language choice working. Everything else only if you allow it."
+  ),
+  ccMore: L("Подробнее", "Detalii", "Details"),
+  ccAcceptAll: L("Принять все", "Accept toate", "Accept all"),
+  ccNecessaryOnly: L("Только необходимые", "Doar necesare", "Necessary only"),
+  ccSettings: L("Настройки", "Setări", "Settings"),
+
+  ccPanelTitle: L("Настройки cookie", "Setări cookie", "Cookie settings"),
+  ccPanelText: L(
+    "Выберите, что мы можем использовать. Решение можно изменить в любой момент — ссылка «Настройки cookie» внизу страницы.",
+    "Alegeți ce putem folosi. Puteți schimba oricând — linkul „Setări cookie” din subsolul paginii.",
+    "Choose what we may use. You can change your mind at any time — the “Cookie settings” link at the bottom of the page."
+  ),
+  ccClose: L("Закрыть", "Închide", "Close"),
+  ccSave: L("Сохранить выбор", "Salvează alegerea", "Save choice"),
+  ccAlwaysOn: L("Всегда включены", "Mereu active", "Always on"),
+
+  ccNecessaryTitle: L("Необходимые", "Necesare", "Necessary"),
+  ccNecessaryText: L(
+    "Корзина, выбранный язык и возврат в меню на то же место. Без них сайт не сделает то, о чём вы попросили.",
+    "Coșul, limba aleasă și revenirea în meniu în același loc. Fără ele site-ul nu face ceea ce ați cerut.",
+    "The cart, your chosen language and returning to the same spot in the menu. Without them the site cannot do what you asked."
+  ),
+  ccAnalyticsTitle: L("Аналитика", "Analitică", "Analytics"),
+  ccAnalyticsText: L(
+    "Обезличенная статистика посещений: какие страницы смотрят и где уходят. Сейчас на сайте не используется.",
+    "Statistici anonime de vizitare: ce pagini se citesc și unde se pleacă. Momentan nu sunt folosite pe site.",
+    "Anonymous visit statistics: which pages get read and where people leave. Not used on the site at the moment."
+  ),
+  ccMarketingTitle: L("Маркетинг", "Marketing", "Marketing"),
+  ccMarketingText: L(
+    "Рекламные пиксели и ремаркетинг. Сейчас на сайте не используется.",
+    "Pixeli publicitari și remarketing. Momentan nu sunt folosite pe site.",
+    "Advertising pixels and remarketing. Not used on the site at the moment."
+  ),
+
   ckLabel: L("Правовая информация", "Informații juridice", "Legal information"),
   ckTitle: L(
     "Cookie<br /><em>и ваши данные</em>",
@@ -186,9 +234,9 @@ const UI = {
     "Cookies<br /><em>and your data</em>"
   ),
   ckIntro: L(
-    "Коротко: этот сайт не ставит ни одной cookie, не использует аналитику, счётчики и рекламные пиксели и не передаёт данные посетителей третьим лицам. Ниже — что именно сохраняется в вашем браузере, зачем и как это удалить.",
-    "Pe scurt: acest site nu plasează niciun cookie, nu folosește analitică, contoare sau pixeli publicitari și nu transmite datele vizitatorilor către terți. Mai jos — ce anume se păstrează în browserul dvs., de ce și cum se șterge.",
-    "In short: this site sets no cookies, uses no analytics, counters or advertising pixels, and shares no visitor data with third parties. Below is exactly what is stored in your browser, why, and how to delete it."
+    "Коротко: этот сайт не использует аналитику, счётчики и рекламные пиксели и не передаёт данные посетителей третьим лицам. Единственная cookie, которую он ставит, — ваш собственный выбор в баннере согласия. Ниже — что именно сохраняется в вашем браузере, зачем и как это удалить.",
+    "Pe scurt: acest site nu folosește analitică, contoare sau pixeli publicitari și nu transmite datele vizitatorilor către terți. Singurul cookie pe care îl plasează este chiar alegerea dvs. din bannerul de consimțământ. Mai jos — ce anume se păstrează în browserul dvs., de ce și cum se șterge.",
+    "In short: this site uses no analytics, counters or advertising pixels, and shares no visitor data with third parties. The only cookie it sets is your own choice from the consent banner. Below is exactly what is stored in your browser, why, and how to delete it."
   ),
 
   ckOperatorH: L("Кто обрабатывает данные", "Cine prelucrează datele", "Who processes the data"),
@@ -217,16 +265,16 @@ const UI = {
   ),
   ckCatOtherT: L("Аналитика, маркетинг, встраивания", "Analitică, marketing, conținut încorporat", "Analytics, marketing, embeds"),
   ckCatOther: L(
-    "Не используются. На сайте нет Google Analytics, Google Tag Manager, Meta Pixel и любых других счётчиков и рекламных систем, нет встроенных карт, видео и виджетов. Шрифты, которыми набран сайт, лежат на нашем же домене, а не подгружаются со стороннего сервиса. Поэтому баннера согласия здесь нет: соглашаться не на что.",
-    "Nu sunt utilizate. Site-ul nu are Google Analytics, Google Tag Manager, Meta Pixel sau alte contoare și sisteme publicitare, nu are hărți, video sau widget-uri încorporate. Fonturile cu care este cules site-ul se află pe domeniul nostru, nu sunt încărcate de la un serviciu terț. De aceea aici nu există banner de consimțământ: nu este la ce consimți.",
-    "Not used. The site has no Google Analytics, Google Tag Manager, Meta Pixel or any other counters and advertising systems, and no embedded maps, videos or widgets. The fonts the site is set in live on our own domain rather than being loaded from a third-party service. That is why there is no consent banner here: there is nothing to consent to."
+    "Сейчас не используются. На сайте нет Google Analytics, Google Tag Manager, Meta Pixel и любых других счётчиков и рекламных систем, нет встроенных карт, видео и виджетов. Шрифты, которыми набран сайт, лежат на нашем же домене, а не подгружаются со стороннего сервиса. Баннер согласия спрашивает про эти две категории заранее: пока вы не разрешите, ни один такой скрипт не загрузится — даже если он появится на сайте позже.",
+    "Momentan nu sunt utilizate. Site-ul nu are Google Analytics, Google Tag Manager, Meta Pixel sau alte contoare și sisteme publicitare, nu are hărți, video sau widget-uri încorporate. Fonturile cu care este cules site-ul se află pe domeniul nostru, nu sunt încărcate de la un serviciu terț. Bannerul de consimțământ întreabă despre aceste două categorii din timp: până nu permiteți, niciun astfel de script nu se încarcă — nici dacă va apărea pe site mai târziu.",
+    "Not used at the moment. The site has no Google Analytics, Google Tag Manager, Meta Pixel or any other counters and advertising systems, and no embedded maps, videos or widgets. The fonts the site is set in live on our own domain rather than being loaded from a third-party service. The consent banner asks about these two categories in advance: until you allow them, no such script will load — even if one is added to the site later."
   ),
 
   ckTableH: L("Что сохраняется в вашем браузере", "Ce se păstrează în browserul dvs.", "What is stored in your browser"),
   ckTableNote: L(
-    "Cookie в строгом смысле слова сайт не устанавливает ни одной. Ниже — все значения, которые он сохраняет в браузере.",
-    "Site-ul nu plasează niciun cookie în sensul strict al cuvântului. Mai jos sunt toate valorile pe care le salvează în browser.",
-    "The site sets no cookies in the strict sense. Below are all the values it stores in your browser."
+    "Cookie в строгом смысле слова сайт ставит одну — ваш выбор в баннере согласия. Ниже — она и все остальные значения, которые сайт сохраняет в браузере.",
+    "Site-ul plasează un singur cookie în sensul strict al cuvântului — alegerea dvs. din bannerul de consimțământ. Mai jos sunt acesta și toate celelalte valori pe care le salvează în browser.",
+    "The site sets exactly one cookie in the strict sense — your choice from the consent banner. Below are that cookie and all the other values it stores in your browser."
   ),
   ckThName: L("Имя", "Nume", "Name"),
   ckThProvider: L("Поставщик", "Furnizor", "Provider"),
@@ -330,9 +378,9 @@ const UI = {
     "Cookies and data — Gamarjoba"
   ),
   seoCookiesDesc: L(
-    "Какие данные сайт Gamarjoba сохраняет в вашем браузере, зачем и как их удалить. Cookie, аналитика и трекеры не используются.",
-    "Ce date păstrează site-ul Gamarjoba în browserul dvs., de ce și cum le ștergeți. Nu folosim cookie-uri, analitică sau trackere.",
-    "What the Gamarjoba site stores in your browser, why, and how to delete it. No cookies, analytics or trackers are used."
+    "Какие данные сайт Gamarjoba сохраняет в вашем браузере, зачем и как их удалить. Аналитика и трекеры не используются.",
+    "Ce date păstrează site-ul Gamarjoba în browserul dvs., de ce și cum le ștergeți. Nu folosim analitică sau trackere.",
+    "What the Gamarjoba site stores in your browser, why, and how to delete it. No analytics or trackers are used."
   ),
   footerHome: L("gamarjoba — на главную", "gamarjoba — acasă", "gamarjoba — home"),
 

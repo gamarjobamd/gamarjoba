@@ -1527,6 +1527,18 @@ body.gr-dark .nav__burger span { background: var(--cream); }
   transition: transform 0.3s var(--ease), background 0.3s var(--ease);
 }
 .cart-fab:hover { transform: translateY(-4px); background: #24407f; }
+
+/* ── Кнопка корзины и баннер согласия ──
+   Ниже 900px плашка cookie занимает всю ширину экрана и легла бы ровно
+   под кнопку. Пока плашка на экране, js/cookie-consent.js держит её
+   высоту в --cc-h на <html>, и кнопка поднимается над ней.
+   На широком экране плашка прижата влево и не мешает — там --cc-h не нужен. */
+@media (max-width: 899px) {
+  .cart-fab { bottom: calc(1.4rem + var(--cc-h, 0px)); }
+}
+/* Области заказа в меню: при переходе по табу лист должен доезжать так,
+   чтобы блюдо оказалось над плашкой, а не под ней. */
+html { scroll-padding-bottom: var(--cc-h, 0px); }
 .cart-fab.is-pop { animation: fabPop 0.5s var(--ease); }
 @keyframes fabPop {
   0% { transform: scale(1); }

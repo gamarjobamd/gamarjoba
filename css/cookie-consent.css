@@ -1,0 +1,292 @@
+/* Gamarjoba — баннер согласия на cookie.
+   Подключается на всех страницах. Ни одного нового цвета, шрифта и радиуса:
+   всё из :root в style.css. Разметку ставит js/cookie-consent.js, поэтому
+   до его запуска эти правила ни к чему не применяются.
+
+   Слои: баннер и модалка живут НИЖЕ корзины (85/90/95) и выше шапки (50),
+   чтобы кнопка корзины оставалась и видимой, и кликабельной. */
+
+.cc {
+  position: fixed;
+  z-index: 80;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* на мобильных плашка прижата к самому низу — под неё уходит домашний
+     индикатор iOS, поэтому нижний отступ считается от safe-area */
+  padding: clamp(1rem, 3vw, 1.4rem) clamp(1rem, 4vw, 1.6rem);
+  padding-bottom: calc(clamp(1rem, 3vw, 1.4rem) + env(safe-area-inset-bottom, 0px));
+  background: var(--cream-soft);
+  border-top: 1px solid rgba(212, 14, 47, 0.28);
+  box-shadow: 0 -14px 40px -18px rgba(35, 4, 12, 0.45);
+  font-family: var(--sans);
+  color: var(--red-deep);
+}
+
+/* Появление: снизу вверх. Класс снимает скрипт на следующий кадр,
+   иначе переход не с чего начинать. */
+.cc[hidden] { display: none; }
+.cc {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.45s var(--ease), opacity 0.35s var(--ease);
+}
+.cc.is-in { transform: translateY(0); opacity: 1; }
+
+/* На десктопе плашка не во всю ширину: справа внизу висит кнопка корзины,
+   и места хватает обеим. Уже 900px плашка занимает всю ширину — тогда
+   кнопку корзины поднимает над ней правило в style.css. */
+@media (min-width: 900px) {
+  .cc {
+    left: 1.4rem;
+    right: auto;
+    bottom: 1.4rem;
+    max-width: 36rem;
+    border: 1px solid rgba(212, 14, 47, 0.28);
+    border-radius: 10px;
+  }
+  /* три кнопки по своей ширине встают в одну строку; на узком экране
+     (базовое правило ниже) они, наоборот, растягиваются на всю ширину */
+  .cc-btn { flex: 0 1 auto; }
+}
+
+.cc__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--red-dark);
+}
+.cc__text {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.cc__text a {
+  color: var(--red-deep);
+  border-bottom: 1px solid rgba(212, 14, 47, 0.4);
+}
+.cc__text a:hover { border-bottom-color: var(--red); }
+
+.cc__actions {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* ── Кнопки ──
+   Форма та же, что у .hero__cta: капитель, разрядка, полная скруглённость.
+   Размер меньше — плашка служебная и не должна спорить с контентом. */
+.cc-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.72rem 1.1rem;
+  cursor: pointer;
+  border: 1px solid var(--red);
+  background: transparent;
+  color: var(--red-deep);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.cc-btn:hover { background: rgba(212, 14, 47, 0.08); }
+
+/* Главное действие. Красный на кремовом — контраст 6.4:1, выше AA. */
+.cc-btn--primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.cc-btn--primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+/* «Настройки» — третьестепенное действие, поэтому без рамки */
+.cc-btn--quiet {
+  flex: 0 0 auto;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cc-btn--quiet:hover { background: transparent; color: var(--red); }
+
+/* ── Модалка настроек ── */
+.cc-modal[hidden] { display: none; }
+.cc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.cc-modal.is-in { opacity: 1; }
+.cc-modal__back {
+  position: absolute;
+  inset: 0;
+  background: rgba(35, 4, 12, 0.55);
+  backdrop-filter: blur(3px);
+}
+.cc-modal__card {
+  position: relative;
+  width: min(34rem, 100%);
+  max-height: min(80vh, 44rem);
+  overflow-y: auto;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: clamp(1.3rem, 4vw, 2rem);
+  box-shadow: 0 30px 70px -20px rgba(35, 4, 12, 0.5);
+}
+.cc-modal__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  line-height: 1.15;
+  color: var(--red-dark);
+  padding-right: 2.2rem;
+}
+.cc-modal__text {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--red-deep);
+}
+.cc-modal__close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--red-deep);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s var(--ease);
+}
+.cc-modal__close:hover { background: rgba(212, 14, 47, 0.1); }
+
+/* ── Категория с переключателем ── */
+.cc-cat {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(212, 14, 47, 0.18);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  align-items: start;
+}
+.cc-cat__name {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.cc-cat__text {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--red-deep);
+}
+
+/* Переключатель. Нативный чекбокс оставлен на месте и обслуживает
+   клавиатуру и скринридер; вид ему рисует ::before/::after у подписи. */
+.cc-switch { position: relative; display: inline-flex; align-items: center; }
+.cc-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cc-switch input:disabled { cursor: default; }
+.cc-switch__track {
+  width: 44px;
+  height: 25px;
+  border-radius: 999px;
+  background: rgba(122, 9, 24, 0.22);
+  transition: background 0.3s var(--ease);
+  pointer-events: none;
+}
+.cc-switch__track::after {
+  content: "";
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin: 3px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform 0.3s var(--ease);
+}
+.cc-switch input:checked + .cc-switch__track { background: var(--green); }
+.cc-switch input:checked + .cc-switch__track::after { transform: translateX(19px); }
+.cc-switch input:disabled + .cc-switch__track { opacity: 0.55; }
+.cc-switch input:focus-visible + .cc-switch__track {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.cc-cat__always {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  white-space: nowrap;
+  padding-top: 0.3rem;
+}
+
+.cc-modal__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* ── Фокус с клавиатуры ── */
+.cc .cc-btn:focus-visible,
+.cc .cc__text a:focus-visible,
+.cc-modal button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+/* на красной заливке красная обводка не видна — отбиваем её кремовым */
+.cc-btn--primary:focus-visible { outline-color: var(--cream); outline-offset: -5px; }
+
+/* ── Ссылка «Настройки cookie» в футере ──
+   Кнопка, а не ссылка: она открывает диалог, а не ведёт на адрес.
+   Вид — как у соседних ссылок футера. */
+.cc-footer-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(247, 239, 227, 0.4);
+}
+.cc-footer-link:hover { text-decoration-color: currentColor; }
+.cc-footer-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc, .cc-modal, .cc-switch__track, .cc-switch__track::after {
+    transition-duration: 0.01ms !important;
+  }
+  /* без анимации плашке незачем выезжать: показываем сразу на месте */
+  .cc { transform: none; }
+}

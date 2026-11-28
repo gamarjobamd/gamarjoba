@@ -33,6 +33,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-normal-cyrillic.woff2" crossorigin />
   <link rel="stylesheet" href="/css/fonts.css?v=41" />
   <link rel="stylesheet" href="/css/style.css?v=41" />
+  <link rel="stylesheet" href="/css/cookie-consent.css?v=41" />
   <link rel="stylesheet" href="/css/cookies.css?v=41" />
 </head>
 <body class="dish-page cookies-page">
@@ -64,7 +65,7 @@
   <main class="ck">
     <p class="section-label" data-i18n="ckLabel">Правовая информация</p>
     <h1 class="section-title" data-i18n="ckTitle">Cookie<br /><em>и ваши данные</em></h1>
-    <p class="ck__intro" data-i18n="ckIntro">Коротко: этот сайт не ставит ни одной cookie, не использует аналитику, счётчики и рекламные пиксели и не передаёт данные посетителей третьим лицам. Ниже — что именно сохраняется в вашем браузере, зачем и как это удалить.</p>
+    <p class="ck__intro" data-i18n="ckIntro">Коротко: этот сайт не использует аналитику, счётчики и рекламные пиксели и не передаёт данные посетителей третьим лицам. Единственная cookie, которую он ставит, — ваш собственный выбор в баннере согласия. Ниже — что именно сохраняется в вашем браузере, зачем и как это удалить.</p>
 
     <section class="ck-section">
       <h2 data-i18n="ckOperatorH">Кто обрабатывает данные</h2>
@@ -84,12 +85,12 @@
       <h3 data-i18n="ckCatNecessaryT">Строго необходимые</h3>
       <p data-i18n="ckCatNecessary">Без них не работают функции, которые вы сами запросили: корзина, выбор языка, возврат в меню на то же место. Согласия не требуют — именно потому, что без них сайт не выполнит вашу же просьбу. Всё, что перечислено в таблице ниже, относится к этой категории.</p>
       <h3 data-i18n="ckCatOtherT">Аналитика, маркетинг, встраивания</h3>
-      <p data-i18n="ckCatOther">Не используются. На сайте нет Google Analytics, Google Tag Manager, Meta Pixel и любых других счётчиков и рекламных систем, нет встроенных карт, видео и виджетов. Шрифты, которыми набран сайт, лежат на нашем же домене, а не подгружаются со стороннего сервиса. Поэтому баннера согласия здесь нет: соглашаться не на что.</p>
+      <p data-i18n="ckCatOther">Сейчас не используются. На сайте нет Google Analytics, Google Tag Manager, Meta Pixel и любых других счётчиков и рекламных систем, нет встроенных карт, видео и виджетов. Шрифты, которыми набран сайт, лежат на нашем же домене, а не подгружаются со стороннего сервиса. Баннер согласия спрашивает про эти две категории заранее: пока вы не разрешите, ни один такой скрипт не загрузится — даже если он появится на сайте позже.</p>
     </section>
 
     <section class="ck-section">
       <h2 data-i18n="ckTableH">Что сохраняется в вашем браузере</h2>
-      <p data-i18n="ckTableNote">Cookie в строгом смысле слова сайт не устанавливает ни одной. Ниже — все значения, которые он сохраняет в браузере.</p>
+      <p data-i18n="ckTableNote">Cookie в строгом смысле слова сайт ставит одну — ваш выбор в баннере согласия. Ниже — она и все остальные значения, которые сайт сохраняет в браузере.</p>
       <div class="ck-table-wrap">
         <table class="ck-table" role="table">
           <thead>
@@ -168,5 +169,6 @@
 
   <script src="/js/i18n.js?v=41"></script>
   <script src="/js/cookies.js?v=41"></script>
+  <script src="/js/cookie-consent.js?v=41" defer></script>
 </body>
 </html>

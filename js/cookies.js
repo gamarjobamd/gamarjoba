@@ -24,10 +24,21 @@ const SUPERVISOR = {
 
 /* ── Что сайт хранит на устройстве ──
    Составлено по фактическому аудиту кода, а не по памяти.
-   Cookie сайт не ставит вообще: ни одной строки document.cookie.
+   Единственная настоящая cookie — gmj_consent, её ставит баннер согласия.
    localStorage и sessionStorage приравнены к cookie, поэтому
    раскрываются здесь наравне с ними. */
 const STORAGE_ITEMS = [
+  {
+    key: "gmj_consent",
+    kind: "cookie",
+    source: "js/cookie-consent.js",
+    purpose: L(
+      "Ваш ответ в баннере согласия: какие категории вы разрешили. Хранится, чтобы не спрашивать вас об этом на каждой странице.",
+      "Răspunsul dvs. din bannerul de consimțământ: ce categorii ați permis. Se păstrează ca să nu vă întrebăm pe fiecare pagină.",
+      "Your answer in the consent banner: which categories you allowed. Kept so we don't ask you again on every page."
+    ),
+    ttl: L("6 месяцев", "6 luni", "6 months"),
+  },
   {
     key: "gamarjoba-cart",
     kind: "localStorage",
@@ -123,14 +134,29 @@ const STORAGE_ITEMS = [
   }
 
   /* ── Рабочая кнопка: удалить всё, что сайт сохранил ──
-     Согласия сайт не собирает — отзывать нечего. Единственное реальное
-     действие, доступное посетителю здесь, — стереть сохранённое. */
+     Заодно это и отзыв согласия: gmj_consent стирается наравне с
+     остальным, и баннер спросит заново при следующем заходе. */
   const btn = document.getElementById("ckClear");
   const status = document.getElementById("ckClearStatus");
+
+  /* cookie удаляется единственным способом — перевыдачей с истёкшим сроком,
+     причём с тем же Path, что и при записи, иначе браузер сотрёт не ту. */
+  const dropCookie = (key) => {
+    if (!document.cookie.split("; ").some((c) => c.slice(0, key.length + 1) === key + "=")) {
+      return false;
+    }
+    document.cookie = key + "=; Max-Age=0; Path=/; SameSite=Lax";
+    return true;
+  };
+
   if (btn && status) {
     btn.addEventListener("click", () => {
       let removed = 0;
       for (const i of STORAGE_ITEMS) {
+        if (i.kind === "cookie") {
+          if (dropCookie(i.key)) removed += 1;
+          continue;
+        }
         const store = i.kind === "sessionStorage" ? sessionStorage : localStorage;
         try {
           if (store.getItem(i.key) !== null) {
