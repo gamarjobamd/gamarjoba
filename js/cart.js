@@ -193,7 +193,10 @@ const Cart = (() => {
       });
     save();
     render();
-    if (window.fbq) {
+    /* gmjPixelActive() из js/meta-pixel.js читает согласие заново при
+       каждом вызове — если «Маркетинг» уже отозван, событие не уйдёт,
+       даже если fbq ещё технически существует на странице. */
+    if (window.gmjPixelActive && window.gmjPixelActive()) {
       fbq("track", "AddToCart", {
         content_name: name,
         value: Number(price) || 0,
