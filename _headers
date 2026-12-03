@@ -40,7 +40,7 @@
   X-Frame-Options: DENY
 
   # Сайту не нужны ни камера, ни микрофон, ни геолокация — отключаем явно.
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 # Шрифты неизменяемы: имя файла меняется только вместе с содержимым.
 /assets/fonts/*

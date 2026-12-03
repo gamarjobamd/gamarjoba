@@ -56,6 +56,10 @@
       s.parentNode.insertBefore(t, s);
     })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 
+    /* Отключаем автоматический enhanced-matching-трекинг кликов (например
+       SubscribedButtonClick) — нужны только явные PageView, AddToCart и
+       Contact, которые шлём сами. */
+    fbq("set", "autoConfig", false, PIXEL_ID);
     fbq("init", PIXEL_ID);
     fbq("track", "PageView");
   }
