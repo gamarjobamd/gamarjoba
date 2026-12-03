@@ -193,6 +193,13 @@ const Cart = (() => {
       });
     save();
     render();
+    if (window.fbq) {
+      fbq("track", "AddToCart", {
+        content_name: name,
+        value: Number(price) || 0,
+        currency: "MDL",
+      });
+    }
     fab.classList.remove("is-pop");
     void fab.offsetWidth; /* перезапуск анимации */
     fab.classList.add("is-pop");

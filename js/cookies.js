@@ -94,6 +94,17 @@ const STORAGE_ITEMS = [
     ),
     ttl: L("До очистки браузера", "Până la ștergerea datelor din browser", "Until you clear your browser"),
   },
+  {
+    key: "_fbp",
+    kind: "cookie",
+    source: "js/meta-pixel.js (Meta)",
+    purpose: L(
+      "Ставится Meta Pixel — различает посетителей для рекламы и статистики в Facebook/Instagram. Загружается и пишет эту cookie только после вашего разрешения в категории «Маркетинг».",
+      "Plasat de Meta Pixel — distinge vizitatorii pentru reclame și statistici în Facebook/Instagram. Se încarcă și scrie acest cookie doar după permisiunea dvs. din categoria „Marketing”.",
+      "Set by Meta Pixel — distinguishes visitors for ads and statistics on Facebook/Instagram. Loads and writes this cookie only after you allow the “Marketing” category."
+    ),
+    ttl: L("90 дней", "90 de zile", "90 days"),
+  },
 ];
 
 /* ── Рендер ── */
