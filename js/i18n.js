@@ -195,9 +195,11 @@ const UI = {
      коротко и по-человечески, без юридических формул. Юридический
      текст живёт на /cookies/, сюда он не дублируется.
 
-     ВАЖНО: ccAnalyticsText и ccMarketingText сейчас честно говорят,
-     что ни аналитики, ни маркетинга на сайте нет. Появится первый
-     такой скрипт — эти две строки надо переписать. ── */
+     ВАЖНО: ccAnalyticsText до сих пор честно говорит, что аналитики на
+     сайте нет — это так. ccMarketingText уже не про «ничего нет»:
+     с подключением js/meta-pixel.js категория "marketing" включает
+     Meta Pixel. Появится Google Analytics или что-то ещё в "analytics" —
+     и её тоже придётся переписать. ── */
   ccTitle: L("Cookie на этом сайте", "Cookie pe acest site", "Cookies on this site"),
   ccText: L(
     "Необходимые нужны, чтобы работали корзина и выбор языка. Всё остальное включим, только если вы разрешите.",
@@ -233,9 +235,9 @@ const UI = {
   ),
   ccMarketingTitle: L("Маркетинг", "Marketing", "Marketing"),
   ccMarketingText: L(
-    "Рекламные пиксели и ремаркетинг. Сейчас на сайте не используется.",
-    "Pixeli publicitari și remarketing. Momentan nu sunt folosite pe site.",
-    "Advertising pixels and remarketing. Not used on the site at the moment."
+    "Meta Pixel — чтобы показывать более уместную рекламу в Facebook и Instagram и понимать, какая реклама приводит на сайт.",
+    "Meta Pixel — ca să arătăm reclame mai relevante pe Facebook și Instagram și să înțelegem care reclamă aduce vizitatori pe site.",
+    "Meta Pixel — to show more relevant ads on Facebook and Instagram and to understand which ads bring visitors to the site."
   ),
 
   ckLabel: L("Правовая информация", "Informații juridice", "Legal information"),
@@ -245,9 +247,9 @@ const UI = {
     "Cookies<br /><em>and your data</em>"
   ),
   ckIntro: L(
-    "Коротко: этот сайт не использует аналитику, счётчики и рекламные пиксели и не передаёт данные посетителей третьим лицам. Единственная cookie, которую он ставит, — ваш собственный выбор в баннере согласия. Ниже — что именно сохраняется в вашем браузере, зачем и как это удалить.",
-    "Pe scurt: acest site nu folosește analitică, contoare sau pixeli publicitari și nu transmite datele vizitatorilor către terți. Singurul cookie pe care îl plasează este chiar alegerea dvs. din bannerul de consimțământ. Mai jos — ce anume se păstrează în browserul dvs., de ce și cum se șterge.",
-    "In short: this site uses no analytics, counters or advertising pixels, and shares no visitor data with third parties. The only cookie it sets is your own choice from the consent banner. Below is exactly what is stored in your browser, why, and how to delete it."
+    "Коротко: аналитики (счётчиков посещений) на сайте нет. Данные третьей стороне передаёт только Meta Pixel — и лишь если вы сами разрешили категорию «Маркетинг» в баннере согласия; без разрешения он не загружается и ничего не передаёт. Ниже — что именно сохраняется в вашем браузере, зачем и как это удалить.",
+    "Pe scurt: analitică (contoare de vizitare) nu există pe site. Date către un terț transmite doar Meta Pixel — și numai dacă ați permis chiar dvs. categoria „Marketing” din bannerul de consimțământ; fără permisiune, el nu se încarcă și nu transmite nimic. Mai jos — ce anume se păstrează în browserul dvs., de ce și cum se șterge.",
+    "In short: there is no analytics (visit counters) on the site. The only thing that shares data with a third party is Meta Pixel — and only if you yourself allowed the “Marketing” category in the consent banner; without that permission it does not load and shares nothing. Below is exactly what is stored in your browser, why, and how to delete it."
   ),
 
   ckOperatorH: L("Кто обрабатывает данные", "Cine prelucrează datele", "Who processes the data"),
@@ -276,9 +278,9 @@ const UI = {
   ),
   ckCatOtherT: L("Аналитика, маркетинг, встраивания", "Analitică, marketing, conținut încorporat", "Analytics, marketing, embeds"),
   ckCatOther: L(
-    "Сейчас не используются. На сайте нет Google Analytics, Google Tag Manager, Meta Pixel и любых других счётчиков и рекламных систем, нет встроенных карт, видео и виджетов. Шрифты, которыми набран сайт, лежат на нашем же домене, а не подгружаются со стороннего сервиса. Баннер согласия спрашивает про эти две категории заранее: пока вы не разрешите, ни один такой скрипт не загрузится — даже если он появится на сайте позже.",
-    "Momentan nu sunt utilizate. Site-ul nu are Google Analytics, Google Tag Manager, Meta Pixel sau alte contoare și sisteme publicitare, nu are hărți, video sau widget-uri încorporate. Fonturile cu care este cules site-ul se află pe domeniul nostru, nu sunt încărcate de la un serviciu terț. Bannerul de consimțământ întreabă despre aceste două categorii din timp: până nu permiteți, niciun astfel de script nu se încarcă — nici dacă va apărea pe site mai târziu.",
-    "Not used at the moment. The site has no Google Analytics, Google Tag Manager, Meta Pixel or any other counters and advertising systems, and no embedded maps, videos or widgets. The fonts the site is set in live on our own domain rather than being loaded from a third-party service. The consent banner asks about these two categories in advance: until you allow them, no such script will load — even if one is added to the site later."
+    "Аналитики (Google Analytics, Google Tag Manager и подобных) на сайте нет. Из маркетинговых систем используется Meta Pixel (Facebook/Instagram) — но и он загружается только после вашего разрешения в баннере согласия, категория «Маркетинг». Встроенных карт, видео и виджетов на сайте нет. Шрифты, которыми набран сайт, лежат на нашем же домене, а не подгружаются со стороннего сервиса.",
+    "Analitică (Google Analytics, Google Tag Manager și altele similare) nu există pe site. Dintre sistemele de marketing este folosit Meta Pixel (Facebook/Instagram) — dar și el se încarcă doar după permisiunea dvs. din bannerul de consimțământ, categoria „Marketing”. Hărți, video sau widget-uri încorporate nu există pe site. Fonturile cu care este cules site-ul se află pe domeniul nostru, nu sunt încărcate de la un serviciu terț.",
+    "There is no analytics (Google Analytics, Google Tag Manager or similar) on the site. Of marketing systems, Meta Pixel (Facebook/Instagram) is used — but it too only loads after you allow it in the consent banner, under the “Marketing” category. There are no embedded maps, videos or widgets on the site. The fonts the site is set in live on our own domain rather than being loaded from a third-party service."
   ),
 
   ckTableH: L("Что сохраняется в вашем браузере", "Ce se păstrează în browserul dvs.", "What is stored in your browser"),
@@ -389,9 +391,9 @@ const UI = {
     "Cookies and data — Gamarjoba"
   ),
   seoCookiesDesc: L(
-    "Какие данные сайт Gamarjoba сохраняет в вашем браузере, зачем и как их удалить. Аналитика и трекеры не используются.",
-    "Ce date păstrează site-ul Gamarjoba în browserul dvs., de ce și cum le ștergeți. Nu folosim analitică sau trackere.",
-    "What the Gamarjoba site stores in your browser, why, and how to delete it. No analytics or trackers are used."
+    "Какие данные сайт Gamarjoba сохраняет в вашем браузере, зачем и как их удалить. Meta Pixel — только с вашего согласия.",
+    "Ce date păstrează site-ul Gamarjoba în browserul dvs., de ce și cum le ștergeți. Meta Pixel — doar cu acordul dvs.",
+    "What the Gamarjoba site stores in your browser, why, and how to delete it. Meta Pixel runs only with your consent."
   ),
   footerHome: L("gamarjoba — на главную", "gamarjoba — acasă", "gamarjoba — home"),
 

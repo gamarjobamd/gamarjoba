@@ -94,6 +94,28 @@ const STORAGE_ITEMS = [
     ),
     ttl: L("До очистки браузера", "Până la ștergerea datelor din browser", "Until you clear your browser"),
   },
+  {
+    key: "_fbp",
+    kind: "cookie",
+    source: "js/meta-pixel.js (Meta)",
+    purpose: L(
+      "Ставится Meta Pixel — различает посетителей для рекламы и статистики в Facebook/Instagram. Загружается и пишет эту cookie только после вашего разрешения в категории «Маркетинг».",
+      "Plasat de Meta Pixel — distinge vizitatorii pentru reclame și statistici în Facebook/Instagram. Se încarcă și scrie acest cookie doar după permisiunea dvs. din categoria „Marketing”.",
+      "Set by Meta Pixel — distinguishes visitors for ads and statistics on Facebook/Instagram. Loads and writes this cookie only after you allow the “Marketing” category."
+    ),
+    ttl: L("90 дней", "90 de zile", "90 days"),
+  },
+  {
+    key: "_fbc",
+    kind: "cookie",
+    source: "js/meta-pixel.js (Meta)",
+    purpose: L(
+      "Ставится Meta Pixel, если вы перешли на сайт по рекламной ссылке с параметром fbclid, — связывает этот переход с показом рекламы в Facebook/Instagram. Загружается и пишет эту cookie только после вашего разрешения в категории «Маркетинг».",
+      "Plasat de Meta Pixel dacă ați ajuns pe site printr-un link publicitar cu parametrul fbclid — leagă această vizită de afișarea reclamei pe Facebook/Instagram. Se încarcă și scrie acest cookie doar după permisiunea dvs. din categoria „Marketing”.",
+      "Set by Meta Pixel if you arrived via an ad link with an fbclid parameter — links that visit to the ad shown on Facebook/Instagram. Loads and writes this cookie only after you allow the “Marketing” category."
+    ),
+    ttl: L("90 дней", "90 de zile", "90 days"),
+  },
 ];
 
 /* ── Рендер ── */
