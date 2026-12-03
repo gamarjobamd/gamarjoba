@@ -26,17 +26,20 @@
   #                     — три орнамента в style.css заданы через data:image/svg+xml,
   #                       плюс пиксель-маяк, которым fbevents.js шлёт событие.
   # font-src 'self'     — шрифты лежат в /assets/fonts/.
-  # connect-src https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com
-  #                     — сайт сам не делает ни одного fetch/XHR/WebSocket;
-  #                       первые два хоста — вызовы fbevents.js (sendBeacon и
-  #                       фоновые запросы пикселя), третий — beacon.min.js.
+  # connect-src 'self' https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com
+  #                     — 'self' нужен для /cdn-cgi/rum (Cloudflare Web
+  #                       Analytics шлёт замеры на свой домен); сайт сам
+  #                       по-прежнему не делает ни одного своего fetch/XHR.
+  #                       www.facebook.com и connect.facebook.net — вызовы
+  #                       fbevents.js (sendBeacon и фоновые запросы пикселя),
+  #                       cloudflareinsights.com — beacon.min.js.
   # form-action 'none'  — форм на сайте нет.
   # frame-src 'none', media-src 'none', object-src 'none'
   #                     — встраиваний, видео и плагинов нет.
   # frame-ancestors 'none'
   #                     — сайт нельзя открыть в чужом фрейме.
   # base-uri 'none'     — тега <base> нет, подменить базовый адрес нельзя.
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://connect.facebook.net https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://www.facebook.com; font-src 'self'; connect-src https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com; form-action 'none'; frame-src 'none'; media-src 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://connect.facebook.net https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://www.facebook.com; font-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com; form-action 'none'; frame-src 'none'; media-src 'none'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; upgrade-insecure-requests
 
   # Дубль frame-ancestors для старых браузеров, не знающих CSP3.
   X-Frame-Options: DENY
