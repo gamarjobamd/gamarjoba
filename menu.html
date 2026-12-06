@@ -69,13 +69,17 @@
 
     <div class="ornament-band" aria-hidden="true"></div>
 
-    <div class="menu-tabs" role="tablist" aria-label="Разделы меню">
+    <nav class="menu-tabs" aria-label="Разделы меню">
       <button type="button" data-group="kitchen" class="is-active" data-i18n="tabKitchen">Кухня</button>
       <button type="button" data-group="bar" data-i18n="tabBar">Бар</button>
       <button type="button" data-group="wine" data-i18n="tabWine">Винная карта</button>
-      <button type="button" data-group="revelion" data-i18n="tabRevelion">Ревелион 2027</button>
-      <button type="button" data-group="corporativ" data-i18n="tabCorporativ">Корпоратив</button>
-    </div>
+      <!-- Вкладки событий — ссылки на постоянные адреса /event2/, /event1/.
+           Блок собирает tools/build-event-pages.mjs из events/*/event.js. -->
+      <!-- BEGIN:event-tabs -->
+      <a href="/event2/" data-event="event2">Ревелион 2027</a>
+      <a href="/event1/" data-event="event1">Корпоратив</a>
+      <!-- END:event-tabs -->
+    </nav>
 
     <!-- Одна подсказка на всё меню: у блюд подписей нет -->
     <p class="menu-hint" data-i18n="menuHint">Нажмите на блюдо, чтобы добавить его в корзину</p>
@@ -406,30 +410,8 @@
       </div>
     </div>
 
-    <!-- Ревелион 2027: отдельное праздничное меню, одна страница картинкой —
-         без кликабельных областей, это готовый сет, а не позиции на заказ. -->
-    <div class="menu-pages" id="revelionPages" hidden>
-      <div class="menu-pages__page" data-page="01">
-        <picture>
-          <source srcset="assets/revelion-pages/01.webp" type="image/webp" />
-          <img class="menu-pages__img" src="assets/revelion-pages/01.jpg" width="1600" height="2241"
-               alt="Меню Ревелион 2027 — Gamarjoba"
-               loading="lazy" decoding="async" />
-        </picture>
-      </div>
-    </div>
-
-    <!-- Корпоративное меню: тот же принцип, что и Ревелион выше. -->
-    <div class="menu-pages" id="corporativPages" hidden>
-      <div class="menu-pages__page" data-page="01">
-        <picture>
-          <source srcset="assets/corporativ-pages/01.webp" type="image/webp" />
-          <img class="menu-pages__img" src="assets/corporativ-pages/01.jpg" width="1600" height="2241"
-               alt="Корпоративное меню — Gamarjoba"
-               loading="lazy" decoding="async" />
-        </picture>
-      </div>
-    </div>
+    <!-- Праздничные и банкетные меню (Ревелион, корпоратив…) живут на своих
+         страницах /event1/ и /event2/, сюда ведут только вкладки выше. -->
 
     <section class="menu-outro">
       <p class="menu-outro__text reveal-lines" data-i18n="menuOutro"></p>
@@ -1888,7 +1870,12 @@
   <script src="js/wine-hotspots.js?v=42"></script>
   <script src="js/bar-hotspots.js?v=42"></script>
   <script src="js/cart.js?v=41"></script>
-  <script src="js/menu.js?v=42"></script>
+  <script src="events/event1/event.js?v=1"></script>
+  <script src="events/event2/event.js?v=1"></script>
+  <script src="js/event-tabs.js?v=1"></script>
+  <script src="js/hotspots-core.js?v=1"></script>
+  <script src="js/menu-chrome.js?v=1"></script>
+  <script src="js/menu.js?v=43"></script>
   <script src="js/cookie-consent.js?v=41" defer></script>
   <script src="js/meta-pixel.js?v=1" defer></script>
 </body>

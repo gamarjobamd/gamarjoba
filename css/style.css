@@ -1450,9 +1450,9 @@ body.gr-dark .nav__burger span { background: var(--cream); }
   padding: 0 1.5rem 1.6rem;
 }
 @media (max-width: 480px) {
-  .menu-tabs button { padding: 0.7rem 1.4rem; font-size: 0.82rem; letter-spacing: 0.12em; }
+  .menu-tabs :is(button, a) { padding: 0.7rem 1.4rem; font-size: 0.82rem; letter-spacing: 0.12em; }
 }
-.menu-tabs button {
+.menu-tabs :is(button, a) {
   font-family: var(--sans);
   font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
   padding: 0.85rem 2.4rem;
@@ -1461,13 +1461,14 @@ body.gr-dark .nav__burger span { background: var(--cream); }
   background: transparent;
   color: var(--red-deep);
   cursor: pointer;
+  text-decoration: none;
   transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s;
 }
-.menu-tabs button.is-active { background: var(--red); border-color: var(--red); color: var(--white); }
-.menu-tabs button[data-group="bar"] { border-color: var(--blue); color: var(--blue); }
-.menu-tabs button[data-group="bar"].is-active { background: var(--blue); color: var(--white); }
-.menu-tabs button[data-group="wine"] { border-color: var(--wine); color: var(--wine); }
-.menu-tabs button[data-group="wine"].is-active { background: var(--wine); color: var(--white); }
+.menu-tabs :is(button, a).is-active { background: var(--red); border-color: var(--red); color: var(--white); }
+.menu-tabs :is(button, a)[data-group="bar"] { border-color: var(--blue); color: var(--blue); }
+.menu-tabs :is(button, a)[data-group="bar"].is-active { background: var(--blue); color: var(--white); }
+.menu-tabs :is(button, a)[data-group="wine"] { border-color: var(--wine); color: var(--wine); }
+.menu-tabs :is(button, a)[data-group="wine"].is-active { background: var(--wine); color: var(--white); }
 
 /* барные разделы — синяя линия, зелёный номер (цвета керамики и зелени) */
 .menu-section--bar .menu-section__head { border-bottom-color: var(--blue); }

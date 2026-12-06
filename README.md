@@ -10,6 +10,7 @@
 |---|---|
 | `/` | `index.html` |
 | `/menu` | `menu.html` |
+| `/event1/`, `/event2/` | `event1/index.html`, `event2/index.html` — генерируются; постоянные адреса событий (банкет, праздник) |
 | `/dish/<slug>/` | `dish/<slug>/index.html` — генерируется |
 | `/dish?item=<slug>` | `dish.html` — старые ссылки, перенаправляет на канонический адрес |
 | 404 | `404.html` |
@@ -160,3 +161,18 @@ output directory `/`. Пуш в `main` публикует сайт.
 
 При правке CSS или JS поднимайте номер в `?v=` у ссылок на них во всех HTML —
 иначе у вернувшихся посетителей останется старая версия из кеша.
+
+## Страницы событий /event1/ и /event2/
+
+Адреса постоянные, содержимое меняется. Всё про событие — в `events/event1/` и
+`events/event2/`: картинки страниц (`01.jpg` + `01.webp`…) и `event.js` (подпись
+вкладки, title / description / Open Graph и alt на ru / ro / en, размеры
+картинок, при необходимости позиции и области «в корзину»). Подробная
+инструкция — в шапке `event.js`. После правок:
+
+```
+node tools/build-event-pages.mjs  # event*/index.html, вкладки в menu.html, sitemap.xml
+```
+
+Старые ссылки `/menu#revelion` и `/menu#corporativ` перенаправляются на
+`/event2/` и `/event1/` в начале `js/menu.js`.

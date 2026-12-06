@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <!-- Файл собирает tools/build-event-pages.mjs из events/event1/event.js — руками не править. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Корпоративное меню — Gamarjoba</title>
+  <meta name="description" content="Корпоративное меню ресторана Gamarjoba в Кишинёве: грузинские закуски, салаты, хачапури, мясо на углях и напитки, 1000 MDL с персоны. Бронь: +373 69 904 304." />
+  <link rel="canonical" href="https://gamarjoba.md/event1/" />
+  <!-- Язык переключается на самой странице (один адрес на RO / RU / EN) -->
+  <link rel="alternate" hreflang="ru" href="https://gamarjoba.md/event1/" />
+  <link rel="alternate" hreflang="ro" href="https://gamarjoba.md/event1/" />
+  <link rel="alternate" hreflang="en" href="https://gamarjoba.md/event1/" />
+  <link rel="alternate" hreflang="x-default" href="https://gamarjoba.md/event1/" />
+
+  <!-- Open Graph — превью при отправке ссылки в мессенджеры и соцсети -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Корпоративное меню — Gamarjoba" />
+  <meta property="og:description" content="Корпоративное меню ресторана Gamarjoba в Кишинёве: грузинские закуски, салаты, хачапури, мясо на углях и напитки, 1000 MDL с персоны. Бронь: +373 69 904 304." />
+  <meta property="og:url" content="https://gamarjoba.md/event1/" />
+  <meta property="og:image" content="https://gamarjoba.md/events/event1/01.jpg" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Корпоративное меню — Gamarjoba" />
+  <meta name="twitter:description" content="Корпоративное меню ресторана Gamarjoba в Кишинёве: грузинские закуски, салаты, хачапури, мясо на углях и напитки, 1000 MDL с персоны. Бронь: +373 69 904 304." />
+  <meta name="twitter:image" content="https://gamarjoba.md/events/event1/01.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-normal-cyrillic.woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css?v=41" />
+  <link rel="stylesheet" href="/css/style.css?v=41" />
+  <link rel="stylesheet" href="/css/cookie-consent.css?v=41" />
+</head>
+<body class="menu-page event-page" data-event="event1">
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="/">
+      <span class="logo-text notranslate" translate="no"><b>Gamarjoba</b><i>georgian cuisine</i></span>
+      <svg class="logo-flag" viewBox="0 0 60 40" aria-hidden="true">
+        <rect x="0.5" y="0.5" width="59" height="39" fill="#fff" stroke="#c9c9c9" stroke-width="1"/>
+        <rect x="26" y="0" width="8" height="40" fill="#d40e2f"/>
+        <rect x="0" y="16" width="60" height="8" fill="#d40e2f"/>
+        <path d="M12 5 h3 v3 h3 v3 h-3 v3 h-3 v-3 h-3 v-3 h3 Z" fill="#d40e2f"/>
+        <path d="M45 5 h3 v3 h3 v3 h-3 v3 h-3 v-3 h-3 v-3 h3 Z" fill="#d40e2f"/>
+        <path d="M12 26 h3 v3 h3 v3 h-3 v3 h-3 v-3 h-3 v-3 h3 Z" fill="#d40e2f"/>
+        <path d="M45 26 h3 v3 h3 v3 h-3 v3 h-3 v-3 h-3 v-3 h3 Z" fill="#d40e2f"/>
+      </svg>
+    </a>
+    <div class="nav__right">
+      <div class="lang-switch" aria-label="Language"></div>
+      <a class="nav__back" href="/" data-i18n="navHome">← На главную</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="menu-hero">
+      <p class="hero__eyebrow reveal" data-i18n="menuEyebrow">Все цены — в леях · RO · RU · EN</p>
+      <h1 class="menu-hero__title" id="menuTitle" data-fit="shrink" data-wordmark="menuWordmark" aria-label="Meniu">
+        <span>M</span><span>e</span><span>n</span><span>i</span><span>u</span>
+      </h1>
+      <p class="menu-hero__sub reveal" data-i18n="menuSub"></p>
+    </section>
+
+    <div class="ornament-band" aria-hidden="true"></div>
+
+    <nav class="menu-tabs" aria-label="Разделы меню">
+      <a href="/menu" data-group="kitchen" data-i18n="tabKitchen">Кухня</a>
+      <a href="/menu#bar" data-group="bar" data-i18n="tabBar">Бар</a>
+      <a href="/menu#wine" data-group="wine" data-i18n="tabWine">Винная карта</a>
+      <a href="/event2/" data-event="event2">Ревелион 2027</a>
+      <a href="/event1/" data-event="event1" class="is-active" aria-current="page">Корпоратив</a>
+    </nav>
+
+    <p class="menu-hint" data-i18n="menuHint" hidden>Нажмите на блюдо, чтобы добавить его в корзину</p>
+
+    <!-- Страницы меню события картинками: event1, см. events/event1/event.js -->
+    <div class="menu-pages" id="eventPages">
+      <div class="menu-pages__page" data-page="01">
+        <picture>
+          <source srcset="/events/event1/01.webp" type="image/webp" />
+          <img class="menu-pages__img" src="/events/event1/01.jpg" width="1600" height="2241"
+               alt="Корпоративное меню — Gamarjoba"
+               loading="eager" decoding="async" fetchpriority="high" />
+        </picture>
+      </div>
+    </div>
+
+    <section class="menu-outro">
+      <p class="menu-outro__text reveal-lines" data-i18n="menuOutro"></p>
+      <a class="hero__cta reveal" href="tel:+37369904304"><span data-i18n="menuOutroCta">Забронировать · +373 69 904 304</span></a>
+    </section>
+  </main>
+
+  <footer class="footer footer--compact">
+    <div class="ornament-band" aria-hidden="true"></div>
+    <div class="footer__row">
+      <span data-i18n="footerCopy">© 2026 Gamarjoba · Кишинёв</span>
+      <a href="/cookies/" data-i18n="footerCookies">Cookie и данные</a>
+      <a href="/" data-i18n="footerHome">gamarjoba — на главную</a>
+    </div>
+  </footer>
+
+  <script src="/js/i18n.js?v=41"></script>
+  <script src="/events/event2/event.js?v=1"></script>
+  <script src="/events/event1/event.js?v=1"></script>
+  <script src="/js/event-tabs.js?v=1"></script>
+  <script src="/js/cart.js?v=41"></script>
+  <script src="/js/hotspots-core.js?v=1"></script>
+  <script src="/js/menu-chrome.js?v=1"></script>
+  <script src="/js/event-page.js?v=1"></script>
+  <script src="/js/cookie-consent.js?v=41" defer></script>
+  <script src="/js/meta-pixel.js?v=1" defer></script>
+</body>
+</html>
