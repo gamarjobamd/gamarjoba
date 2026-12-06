@@ -6,11 +6,12 @@
      • event1/index.html, event2/index.html — статический <head> (title,
        description, canonical, hreflang, Open Graph) и картинки страниц;
      • блок вкладок событий в menu.html между <!-- BEGIN:event-tabs --> и
-       <!-- END:event-tabs -->;
-     • записи этих страниц в sitemap.xml.
+       <!-- END:event-tabs -->.
+   Адреса событий в sitemap.xml добавляет scripts/build-dishes.js.
    Разметка и вёрстка — в шаблоне ниже, под событие её трогать не нужно.
 
-   Запуск:  node tools/build-event-pages.mjs */
+   Запуск:  node tools/build-event-pages.mjs
+   Проверка без записи (для сборки на Cloudflare):  --check */
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -170,13 +171,21 @@ ${IDS.map((i) => `  <script src="/events/${i}/event.js?v=${V.ev}"></script>`).jo
 `;
 }
 
+const CHECK = process.argv.includes("--check");
+const stale = [];
+async function put(path, text) {
+  if (CHECK) {
+    const cur = await readFile(path, "utf8").catch(() => null);
+    if (cur !== text) stale.push(path.slice(ROOT.length + 1));
+  } else await writeFile(path, text);
+}
+
 const events = {};
 for (const id of IDS) events[id] = await load(id);
 
 for (const id of IDS) {
-  await mkdir(join(ROOT, id), { recursive: true });
-  await writeFile(join(ROOT, id, "index.html"), page(id, events[id], events));
-  console.log(`${id}/index.html`);
+  if (!CHECK) await mkdir(join(ROOT, id), { recursive: true });
+  await put(join(ROOT, id, "index.html"), page(id, events[id], events));
 }
 
 /* вкладки событий на /menu */
@@ -187,20 +196,12 @@ menu = menu.replace(
   /<!-- BEGIN:event-tabs -->[\s\S]*?<!-- END:event-tabs -->/,
   `<!-- BEGIN:event-tabs -->\n${links}\n      <!-- END:event-tabs -->`
 );
-await writeFile(menuPath, menu);
-console.log("menu.html: вкладки событий");
+await put(menuPath, menu);
 
-/* sitemap */
-const smPath = join(ROOT, "sitemap.xml");
-let sm = await readFile(smPath, "utf8");
-const today = new Date().toISOString().slice(0, 10);
-for (const id of IDS) {
-  const loc = `${ORIGIN}/${id}/`;
-  if (sm.includes(`<loc>${loc}</loc>`)) continue;
-  sm = sm.replace(
-    "  <url>\n    <loc>https://gamarjoba.md/dish/",
-    `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://gamarjoba.md/dish/`
-  );
-}
-await writeFile(smPath, sm);
-console.log("sitemap.xml");
+if (CHECK) {
+  if (stale.length) {
+    console.error(`страницы событий разошлись с events/*/event.js: ${stale.join(", ")}\nзапустите: node tools/build-event-pages.mjs`);
+    process.exit(1);
+  }
+  console.log("страницы событий актуальны");
+} else console.log("собрано: event1/, event2/, вкладки в menu.html");

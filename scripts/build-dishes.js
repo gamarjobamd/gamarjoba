@@ -346,7 +346,7 @@ function build() {
   return { pages, slugs, home, menu };
 }
 
-/* ── sitemap: главная, меню и все страницы блюд ── */
+/* ── sitemap: главная, меню, страницы событий и все страницы блюд ── */
 function sitemap(slugs) {
   const today = new Date().toISOString().slice(0, 10);
   const url = (loc, priority, lastmod) =>
@@ -358,6 +358,8 @@ function sitemap(slugs) {
     [
       url(`${SITE}/`, "1.0", today),
       url(`${SITE}/menu`, "0.9", today),
+      /* постоянные адреса событий: страницы собирает tools/build-event-pages.mjs */
+      ...["event1", "event2"].map((id) => url(`${SITE}/${id}/`, "0.8", today)),
       ...slugs.map((s) => url(`${SITE}/dish/${s}/`, "0.6", today)),
       /* правовая страница: индексируется, но веса ей не нужно */
       url(`${SITE}/cookies/`, "0.3", today),
@@ -410,7 +412,7 @@ if (CHECK) {
   writeFileSync(join(ROOT, "index.html"), splice(read("index.html"), "home-jsonld", home));
   writeFileSync(join(ROOT, "menu.html"), splice(read("menu.html"), "menu-jsonld", menu));
   console.log(
-    `собрано страниц блюд: ${pages.size}; sitemap.xml: ${slugs.length + 3} адреса; ` +
+    `собрано страниц блюд: ${pages.size}; sitemap.xml: ${slugs.length + 5} адреса; ` +
       "Schema.org: Restaurant + Menu"
   );
 }

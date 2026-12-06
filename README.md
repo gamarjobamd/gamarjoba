@@ -171,7 +171,7 @@ output directory `/`. Пуш в `main` публикует сайт.
 инструкция — в шапке `event.js`. После правок:
 
 ```
-node tools/build-event-pages.mjs  # event*/index.html, вкладки в menu.html, sitemap.xml
+node tools/build-event-pages.mjs  # event*/index.html и вкладки в menu.html (в sitemap.xml адреса добавляет scripts/build-dishes.js)
 ```
 
 Старые ссылки `/menu#revelion` и `/menu#corporativ` перенаправляются на
