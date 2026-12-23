@@ -25,6 +25,7 @@ const UI = {
   navBar: L("Бар", "Bar", "Bar"),
   navFind: L("Найти нас", "Unde suntem", "Find us"),
   navAbout: L("О нас", "Despre noi", "About"),
+  navGuests: L("Гости", "Oaspeți", "Guests"),
   navHome: L("← На главную", "← Acasă", "← Home"),
   navBack: L("← Назад", "← Înapoi", "← Back"),
   navAllMenu: L("Всё меню", "Tot meniul", "Full menu"),
@@ -157,6 +158,76 @@ const UI = {
     "Tap a dish to learn more about it"
   ),
   dishesMore: L("Смотреть всё меню", "Vezi tot meniul", "See the full menu"),
+
+  /* ── Галерея гостей на главной ── */
+  guestsLabel: L("Наши гости", "Oaspeții noștri", "Our guests"),
+  guestsTitle: L("Гость —<br /><em>это подарок</em>", "Oaspetele<br /><em>e un dar</em>", "A guest<br /><em>is a gift</em>"),
+  guestsLead: L(
+    "Папахи, тосты и живая музыка — так проходят вечера в Gamarjoba.",
+    "Papahe, toasturi și muzică live — așa arată serile la Gamarjoba.",
+    "Papakhas, toasts and live music — this is what evenings at Gamarjoba look like."
+  ),
+  guestsKids: L("Маленькие повара", "Micii bucătari", "Little chefs"),
+  guestsMore: L("Больше фото в Instagram", "Mai multe poze pe Instagram", "More photos on Instagram"),
+  guestsView: L("Смотреть в Instagram", "Vezi pe Instagram", "View on Instagram"),
+  guestsDialog: L("Фото гостей", "Fotografii cu oaspeți", "Guest photos"),
+  guestsPrev: L("Предыдущее фото", "Fotografia anterioară", "Previous photo"),
+  guestsNext: L("Следующее фото", "Fotografia următoare", "Next photo"),
+  guestsAlt01: L(
+    "Три гостьи в папахах поднимают бокалы красного вина",
+    "Trei invitate cu papahe ridică pahare de vin roșu",
+    "Three guests in papakhas raising glasses of red wine"
+  ),
+  guestsAlt02: L(
+    "Гостья в белой папахе с бокалом вина",
+    "O invitată cu papahă albă și un pahar de vin",
+    "A guest in a white papakha with a glass of wine"
+  ),
+  guestsAlt03: L(
+    "Мужчина в чёрной папахе говорит в микрофон",
+    "Un bărbat cu papahă neagră vorbește la microfon",
+    "A man in a black papakha speaking into a microphone"
+  ),
+  guestsAlt04: L(
+    "Мужчина в шляпе и народном костюме хлопает в такт музыке",
+    "Un bărbat cu pălărie și costum popular bate din palme pe muzică",
+    "A man in a hat and folk costume clapping to the music"
+  ),
+  guestsAlt05: L(
+    "Улыбающийся гость в белой папахе",
+    "Un invitat zâmbitor cu papahă albă",
+    "A smiling guest in a white papakha"
+  ),
+  guestsAlt06: L(
+    "Четверо гостей в папахах показывают большой палец",
+    "Patru invitați cu papahe arată degetul mare în sus",
+    "Four guests in papakhas giving a thumbs up"
+  ),
+  guestsAlt07: L(
+    "Двое гостей в папахах и бурках",
+    "Doi invitați cu papahe și burce georgiene",
+    "Two guests in papakhas and felt cloaks"
+  ),
+  guestsAlt08: L(
+    "Трое друзей в папахах с бокалами игристого",
+    "Trei prieteni cu papahe și pahare de vin spumant",
+    "Three friends in papakhas with glasses of sparkling wine"
+  ),
+  guestsAlt09: L(
+    "Ребёнок раскатывает тесто скалкой, вид сверху",
+    "Un copil întinde aluatul cu sucitorul, văzut de sus",
+    "A child rolling out dough, seen from above"
+  ),
+  guestsAlt10: L(
+    "Стол для лепки хинкали: мука, начинка, скалки и готовые хинкали",
+    "Masa pentru hinkali: făină, umplutură, sucitoare și hinkali gata modelate",
+    "A khinkali-making table: flour, filling, rolling pins and shaped khinkali"
+  ),
+  guestsAlt11: L(
+    "Три улыбающиеся гостьи в папахах обнимаются",
+    "Trei invitate zâmbitoare cu papahe, îmbrățișate",
+    "Three smiling guests in papakhas with their arms around each other"
+  ),
 
   visitLabel: L("02 — Найти нас", "02 — Unde suntem", "02 — Find us"),
   visitTitle: L("Приходите<br /><em>в гости</em>", "Veniți<br /><em>în ospeție</em>", "Come<br /><em>visit us</em>"),
