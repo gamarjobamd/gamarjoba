@@ -1,0 +1,213 @@
+/* Gamarjoba — галерея гостей на главной и её лайтбокс (js/guests.js).
+   Цвета, шрифты и кнопки — переменные и классы из style.css. */
+
+.guests { background: var(--cream-soft); }
+.guests__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 11vh, 8rem) clamp(1.2rem, 4vw, 3rem);
+}
+.guests__head {
+  display: flex; flex-wrap: wrap;
+  align-items: flex-end; justify-content: space-between;
+  gap: 1.6rem 3rem;
+  margin-bottom: clamp(2.2rem, 6vh, 3.6rem);
+}
+.guests__lead {
+  max-width: 24rem;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--wine);
+}
+
+/* ── Мозаика: три полосы по 4 колонки × 2 ряда, без дыр ── */
+.guests__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(145px, 14.5vw, 196px);
+  grid-auto-flow: dense;
+  gap: 12px;
+}
+.guests__item {
+  position: relative;
+  display: block;
+  min-width: 0; min-height: 0;
+  overflow: hidden;
+  background: var(--wine);
+  cursor: zoom-in;
+}
+.guests__item--big { grid-column: span 2; grid-row: span 2; }
+.guests__item--tall { grid-row: span 2; }
+.guests__item picture { display: contents; }
+.guests__item img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+/* рамка поверх фото: не сдвигает сетку и не затемняет лица */
+.guests__item::after {
+  content: ""; position: absolute; inset: 0;
+  border: 3px solid var(--red);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+}
+.guests__item:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.guests__item:focus-visible::after { opacity: 1; }
+@media (hover: hover) {
+  .guests__item:hover img { transform: scale(1.045); }
+  .guests__item:hover::after { opacity: 1; }
+}
+
+/* кадрирование: лица и папахи остаются в кадре */
+.guests__item--01 img { object-position: 45% 40%; }
+.guests__item--02 img { object-position: 57% 50%; }
+.guests__item--03 img { object-position: 50% 40%; }
+.guests__item--04 img { object-position: 50% 40%; }
+.guests__item--05 img { object-position: 40% 50%; }
+.guests__item--06 img { object-position: 50% 45%; }
+.guests__item--07 img { object-position: 50% 45%; }
+.guests__item--08 img { object-position: 50% 35%; }
+.guests__item--09 img { object-position: 50% 20%; }
+.guests__item--10 img { object-position: 50% 80%; }
+.guests__item--11 img { object-position: 45% 40%; }
+
+/* ── «Маленькие повара»: пара фото с подписью ── */
+.guests__kids {
+  grid-column: span 2; grid-row: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.7rem 12px;
+}
+.guests__kids h3 {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 1rem;
+  font-family: var(--serif);
+  font-style: italic; font-weight: 400;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+  color: var(--red);
+}
+.guests__kids h3::after {
+  content: ""; flex: 1; height: 1px;
+  background: var(--red); opacity: 0.45;
+}
+
+.guests__more { margin-top: clamp(2.2rem, 6vh, 3.4rem); text-align: center; }
+.guests__more .hero__cta { margin-top: 0; }
+.guests__more .hero__cta:hover svg { transform: none; }
+
+@media (max-width: 1000px) {
+  .guests__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 30.5vw;
+  }
+}
+
+/* ── Телефон: лента с прилипанием, край следующего фото виден ── */
+@media (max-width: 640px) {
+  .guests__grid {
+    display: flex;
+    gap: 10px;
+    margin: 0 calc(-1 * clamp(1.2rem, 4vw, 3rem));
+    padding: 4px clamp(1.2rem, 4vw, 3rem) 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: clamp(1.2rem, 4vw, 3rem);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--red) transparent;
+  }
+  .guests__grid > * {
+    flex: 0 0 84vw;
+    height: 62vw;
+    scroll-snap-align: start;
+  }
+  .guests__grid > .guests__item--tall { flex-basis: 48vw; }
+  .guests__more .hero__cta {
+    width: 100%; justify-content: center;
+    padding-left: 1rem; padding-right: 1rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* ── Лайтбокс ── */
+body.guests-lock { overflow: hidden; }
+.guests-box {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  border: 0;
+  background: rgba(35, 4, 12, 0.95);
+  color: var(--cream);
+  overflow: hidden;
+}
+.guests-box::backdrop { background: rgba(35, 4, 12, 0.6); }
+.guests-box[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  animation: guestsIn 0.3s var(--ease);
+}
+@keyframes guestsIn { from { opacity: 0; } }
+.guests-box__top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem clamp(1rem, 3vw, 2rem);
+}
+.guests-box__count { font-size: 0.95rem; letter-spacing: 0.14em; font-weight: 400; }
+.guests-box__btn {
+  display: grid; place-items: center;
+  width: 48px; height: 48px;
+  border: 1px solid rgba(247, 239, 227, 0.5);
+  border-radius: 50%;
+  background: rgba(35, 4, 12, 0.6);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+.guests-box__btn:hover { background: var(--red); border-color: var(--red); }
+.guests-box__btn:focus-visible,
+.guests-box__link:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.guests-box__stage {
+  position: relative;
+  min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 clamp(0.6rem, 7vw, 6rem);
+  touch-action: pan-y pinch-zoom;
+}
+.guests-box__stage picture { display: contents; }
+.guests-box__stage img {
+  display: block;
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  object-fit: contain;
+  -webkit-user-select: none; user-select: none;
+}
+.guests-box__btn--prev, .guests-box__btn--next { position: absolute; top: 50%; margin-top: -24px; }
+.guests-box__btn--prev { left: clamp(0.6rem, 2vw, 1.6rem); }
+.guests-box__btn--next { right: clamp(0.6rem, 2vw, 1.6rem); }
+.guests-box__foot {
+  display: flex; justify-content: center;
+  padding: 1rem 1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+}
+.guests-box__link.hero__cta { margin-top: 0; min-height: 48px; }
+.guests-box__link.hero__cta:hover svg { transform: none; }
+@media (max-width: 640px) {
+  .guests-box__stage { padding: 0; }
+}
+
+/* ── Шапка главной: с пунктом «Гости» на планшете строке тесно ── */
+@media (min-width: 761px) and (max-width: 960px) {
+  .nav__links { gap: 1rem; font-size: 0.74rem; letter-spacing: 0.08em; }
+  .nav__links a, .nav__phone { white-space: nowrap; }
+  .nav__phone { font-size: 0.8rem; letter-spacing: 0.02em; }
+  .nav__right { gap: 0.7rem; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .nav__links { gap: 0.8rem; font-size: 0.7rem; letter-spacing: 0.03em; }
+  .nav__right { gap: 0.4rem; }
+  .nav__right .lang-switch { gap: 0; }
+}
